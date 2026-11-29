@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>MariaDB</Name>
+  <Repository>mariadb:lts</Repository>
+  <Registry>https://hub.docker.com/_/mariadb</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://mariadb.org</Project>
+  <ReadMe>https://github.com/junkerderprovinz/unraid-apps/blob/main/mariadb/README.md</ReadMe>
+  <Overview>MariaDB is the open-source fork of MySQL that apps such as Nextcloud, Seafile, Home Assistant, Kodi and many others store their data in. This template runs the official mariadb image on the lts tag, so it follows MariaDB's long-term support line, with the server on port 3306.&#xD;&#xD;The databases live in /var/lib/mysql, which is mapped to appdata. When the lts tag moves to a newer release, the container upgrades the system tables by itself on the next start, after it has saved a copy of them.&#xD;&#xD;A health check runs every 30 seconds, so the Docker tab shows whether the server is ready.&#xD;&#xD;Set the root password before the first start. MariaDB reads it only when it creates the databases. The optional fields create a database and a user for one app on the same first start.&#xD;&#xD;Detailed README (first start, connecting, backups, upgrades): https://github.com/junkerderprovinz/unraid-apps/blob/main/mariadb/README.md</Overview>
+  <Category>Tools:Utilities</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/mariadb/mariadb.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/mariadb/icon.png</Icon>
+  <ExtraParams>--health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=30s --health-start-period=60s --health-timeout=5s --health-retries=3</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>If this template helps you, consider buying me a coffee.</DonateText>
+  <DonateLink>https://buymeacoffee.com/junkerderprovinz</DonateLink>
+  <Requires>Set the root password below before the first start. MariaDB reads it only when it creates the databases, so changing it here later has no effect. Generate one in the Unraid terminal with: openssl rand -hex 24</Requires>
+
+  <Config Name="MariaDB Port" Target="3306" Default="3306" Mode="tcp" Description="Where apps and clients such as the mariadb command, HeidiSQL or DBeaver connect." Type="Port" Display="always" Required="true" Mask="false">3306</Config>
+
+  <Config Name="Data" Target="/var/lib/mysql" Default="/mnt/user/appdata/mariadb" Mode="rw" Description="Every database. Keep it mapped, and keep it on a pool such as the cache rather than the array." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mariadb</Config>
+
+  <Config Name="Root Password" Target="MARIADB_ROOT_PASSWORD" Default="" Mode="" Description="Required. The password of the root user. Read only on the very first start, when the databases are created. To change it later, use ALTER USER in the mariadb client. Generate one with: openssl rand -hex 24" Type="Variable" Display="always" Required="true" Mask="true"/>
+
+  <Config Name="Database" Target="MARIADB_DATABASE" Default="" Mode="" Description="Optional. A database created on the first start, for example for the app that uses this server." Type="Variable" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="User" Target="MARIADB_USER" Default="" Mode="" Description="Optional. A user created on the first start, with full rights on the database above." Type="Variable" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="User Password" Target="MARIADB_PASSWORD" Default="" Mode="" Description="The password of the user above. Needed when you set a user." Type="Variable" Display="always" Required="false" Mask="true"/>
+
+  <Config Name="Auto Upgrade" Target="MARIADB_AUTO_UPGRADE" Default="1" Mode="" Description="With 1, the container upgrades the system tables on the first start after a new release of the lts line, and saves a copy of them first." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list MariaDB under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="MariaDB" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">MariaDB</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/mariadb/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/mariadb/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="Relational database" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Relational database</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="MariaDB" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">MariaDB</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/mariadb/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/mariadb/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="Relational database" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">Relational database</Config>
+
+</Container>
