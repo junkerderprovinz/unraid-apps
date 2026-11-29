@@ -38,7 +38,7 @@ APP_VALUES = {
 
 # Docker creates missing folders as root, and these images run as a user of
 # their own that cannot write there.
-USERS = {"rustfs": "0:0"}
+USERS = {"rustfs": "0:0", "milvus": "0:0"}
 
 # A renamed app keeps the appdata folder of its old name, so existing installs
 # keep their data.
@@ -49,6 +49,9 @@ APPDATA = {"castleparcel": "featherdrop"}
 ARTCRAFT = ("cadcraft", "deckcraft", "designcraft", "effectcraft", "figcraft", "filmcraft", "gridcraft",
             "lightcraft", "pdfcraft", "photocraft", "soundcraft", "vectorcraft", "wordcraft")
 TARGETS = {app: f"artcraft-apps/compose/{app}.yaml" for app in ARTCRAFT}
+
+HEALTH = {"--health-cmd": "test", "--health-interval": "interval", "--health-timeout": "timeout",
+          "--health-retries": "retries", "--health-start-period": "start_period"}
 
 # Values the template fills with an example that has to be replaced.
 PLACEHOLDERS = {
@@ -95,7 +98,7 @@ def extra(params):
     while i < len(args):
         arg = args[i]
         name, _, value = arg.partition("=")
-        if not value and name in ("--restart", "--shm-size", "--hostname", "--user", "--add-host", "--device", "--stop-timeout") and i + 1 < len(args):
+        if not value and name in ("--restart", "--shm-size", "--hostname", "--user", "--add-host", "--device", "--stop-timeout", "--security-opt", *HEALTH) and i + 1 < len(args):
             value = args[i + 1]
             i += 1
         if name == "--restart":
@@ -110,6 +113,10 @@ def extra(params):
             keys.setdefault("extra_hosts", []).append(value)
         elif name == "--device":
             keys.setdefault("devices", []).append(value)
+        elif name == "--security-opt":
+            keys.setdefault("security_opt", []).append(value)
+        elif name in HEALTH:
+            keys.setdefault("healthcheck", {})[HEALTH[name]] = value
         elif name != "--user":
             unknown.append(arg)
         i += 1
@@ -168,6 +175,12 @@ def compose(app, xml=None):
         lines += ["    devices:"] + [f"      - {quote(d)}" for d in devices]
     if keys.get("extra_hosts"):
         lines += ["    extra_hosts:"] + [f'      - "{h}"' for h in keys["extra_hosts"]]
+    if keys.get("security_opt"):
+        lines += ["    security_opt:"] + [f"      - {quote(o)}" for o in keys["security_opt"]]
+    if keys.get("healthcheck"):
+        # Compose wants the retry count as a number and runs a plain test string through a shell.
+        lines += ["    healthcheck:"] + [f"      {k}: {v if k == 'retries' else quote(v)}"
+                                         for k, v in keys["healthcheck"].items()]
     post = (root.findtext("PostArgs") or "").strip()
     if post:
         lines.append(f"    command: {quote(post)}")

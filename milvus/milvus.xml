@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Milvus</Name>
+  <Repository>milvusdb/milvus:v3.0.7</Repository>
+  <Registry>https://hub.docker.com/r/milvusdb/milvus</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://milvus.io</Project>
+  <ReadMe>https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md</ReadMe>
+  <Overview>Milvus is a vector database built for large collections, from a few thousand to billions of embeddings. RAG pipelines, image search and recommendation systems keep their vectors there. This template runs the official milvusdb/milvus image as a single container, the way Milvus's own standalone_embed.sh script does: etcd runs embedded and the data is stored on local disk, so no separate etcd or MinIO container is needed.&#xD;&#xD;Port 19530 serves the gRPC and REST API. Port 9091 serves the built-in web UI at /webui/ and the health check.&#xD;&#xD;Everything lives in /var/lib/milvus, which is mapped to appdata: the data, the embedded etcd, and the two config files the container writes on its first start. Add your own settings to configs/user.yaml there and restart.&#xD;&#xD;Sign-in is required. The root password is set once, on the first start, from the field below.&#xD;&#xD;Plan for at least 2 GB of RAM. An empty Milvus starts with a few hundred MB, but every collection you load is held in memory together with its index.&#xD;&#xD;The container starts as root only to write the config files and hand the data folder to the milvus user, as the script's preparation step does, and then runs Milvus as that user.&#xD;&#xD;The tag is pinned to a 3.0 release. Change it to a newer 3.0 release to update.&#xD;&#xD;Detailed README (first start, connecting, web UI, backups, updating): https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md</Overview>
+  <Category>Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:9091]/webui/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/milvus.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/icon.png</Icon>
+  <ExtraParams>--user 0:0 --security-opt seccomp=unconfined --health-cmd="curl -f http://localhost:9091/healthz" --health-interval=30s --health-start-period=90s --health-timeout=20s --health-retries=3</ExtraParams>
+  <PostArgs>sh -c 'mkdir -p /var/lib/milvus/configs &amp;&amp; (cd /var/lib/milvus/configs &amp;&amp; { [ -f embedEtcd.yaml ] || printf "%s\n" "listen-client-urls: http://0.0.0.0:2379" "advertise-client-urls: http://0.0.0.0:2379" "quota-backend-bytes: 4294967296" "auto-compaction-mode: revision" "auto-compaction-retention: \"1000\"" &gt; embedEtcd.yaml; } &amp;&amp; { [ -f user.yaml ] || echo "# Extra config to override default milvus.yaml" &gt; user.yaml; }) &amp;&amp; find /var/lib/milvus ! -user milvus -exec chown milvus:milvus {} + &amp;&amp; ln -sf /var/lib/milvus/configs/user.yaml /milvus/configs/user.yaml &amp;&amp; exec env -u LD_PRELOAD setpriv --reuid=milvus --regid=milvus --init-groups env LD_PRELOAD=/milvus/lib/libjemalloc.so milvus run standalone'</PostArgs>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>If this template helps you, consider buying me a coffee.</DonateText>
+  <DonateLink>https://buymeacoffee.com/junkerderprovinz</DonateLink>
+  <Requires>Set a root password below before the first start. Milvus reads it only when it creates the root user. Plan for at least 2 GB of RAM: every collection you load is held in memory.</Requires>
+
+  <Config Name="API Port" Target="19530" Default="19530" Mode="tcp" Description="The gRPC and REST API. pymilvus, the other client libraries and tools such as Attu connect here." Type="Port" Display="always" Required="true" Mask="false">19530</Config>
+
+  <Config Name="WebUI / Health Port" Target="9091" Default="9091" Mode="tcp" Description="The built-in web UI at /webui/, the health check at /healthz and the metrics." Type="Port" Display="always" Required="true" Mask="false">9091</Config>
+
+  <Config Name="Data" Target="/var/lib/milvus" Default="/mnt/user/appdata/milvus" Mode="rw" Description="Collections, indexes, the embedded etcd and the configs folder with embedEtcd.yaml and user.yaml. Keep it mapped, and keep it on a pool such as the cache rather than the array." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/milvus</Config>
+
+  <Config Name="Root Password" Target="COMMON_SECURITY_DEFAULTROOTPASSWORD" Default="" Mode="" Description="Required. The password of the root user, at least 6 characters, set when Milvus creates it on the first start. Changing the field later does nothing: change the password with a client instead. Generate one with: openssl rand -hex 24" Type="Variable" Display="always" Required="true" Mask="true"/>
+
+  <Config Name="Authentication" Target="COMMON_SECURITY_AUTHORIZATIONENABLED" Default="true" Mode="" Description="Every client has to sign in with a user name and password. With false, anyone on your network can read and delete your collections." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+
+  <Config Name="Embedded etcd" Target="ETCD_USE_EMBED" Default="true" Mode="" Description="Runs etcd inside the Milvus process instead of in a container of its own." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+
+  <Config Name="etcd Data" Target="ETCD_DATA_DIR" Default="/var/lib/milvus/etcd" Mode="" Description="Where the embedded etcd keeps its data, inside the mapped folder." Type="Variable" Display="advanced" Required="false" Mask="false">/var/lib/milvus/etcd</Config>
+
+  <Config Name="etcd Config" Target="ETCD_CONFIG_PATH" Default="/var/lib/milvus/configs/embedEtcd.yaml" Mode="" Description="The embedded etcd's settings. The container writes the file on its first start if it is missing." Type="Variable" Display="advanced" Required="false" Mask="false">/var/lib/milvus/configs/embedEtcd.yaml</Config>
+
+  <Config Name="Storage Type" Target="COMMON_STORAGETYPE" Default="local" Mode="" Description="local keeps the data on disk in the mapped folder instead of in MinIO or S3." Type="Variable" Display="advanced" Required="false" Mask="false">local</Config>
+
+  <Config Name="Deploy Mode" Target="DEPLOY_MODE" Default="STANDALONE" Mode="" Description="One process runs every Milvus component." Type="Variable" Display="advanced" Required="false" Mask="false">STANDALONE</Config>
+
+  <Config Name="Dashboard Link" Target="homepage.href" Default="" Mode="" Description="The address you open the Milvus web UI at in your browser, for example http://192.168.1.10:9091/webui/. Dashboards that read container labels link to it." Type="Label" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list Milvus under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="Milvus" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Milvus</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="Vector database for large collections" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Vector database for large collections</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Milvus" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Milvus</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="Vector database for large collections" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">Vector database for large collections</Config>
+
+</Container>
