@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/junkerderprovinz/unraid-apps/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/unraid-apps/validate.yml?branch=main&label=Validate&style=for-the-badge&logo=githubactions&logoColor=white" alt="Validate" height="36"></a>&nbsp;
-  <a href="#apps"><img src="https://img.shields.io/badge/Templates-59-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
+  <a href="#apps"><img src="https://img.shields.io/badge/Templates-60-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/unraid-apps/commits/main"><img src="https://img.shields.io/github/last-commit/junkerderprovinz/unraid-apps?branch=main&style=for-the-badge&logo=git&logoColor=white&label=Updated" alt="Last commit" height="36"></a>&nbsp;
   <a href="https://unraid.net"><img src="https://img.shields.io/badge/Unraid-Templates-f15a2c?style=for-the-badge&logo=unraid&logoColor=white" alt="Unraid" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License" height="36"></a>
@@ -192,6 +192,13 @@ The Securo finance manager with its worker and scheduler in one container, on yo
 
 **[RustDesk](https://github.com/junkerderprovinz/rustdesk#readme)** · [Docker compose](https://github.com/junkerderprovinz/rustdesk/blob/main/compose.yaml)<br>
 Your own RustDesk server with a web console, accounts, an address book on every client and devices that can change their ID.
+
+<br clear="all">
+
+<img src=".github/readme-icons/trialyard.png" width="84" align="left" alt="TrialYard">
+
+**[TrialYard](https://github.com/junkerderprovinz/trialyard#readme)** · [Docker compose](https://github.com/junkerderprovinz/trialyard/blob/main/docker-compose.yml)<br>
+A permanent GPU-accelerated desktop that exists to be tested in, so no experiment ever needs a production container or the host.
 
 <br clear="all">
 

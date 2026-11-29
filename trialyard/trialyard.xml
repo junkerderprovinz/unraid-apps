@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>TrialYard</Name>
+  <Beta>false</Beta>
+  <Repository>ghcr.io/junkerderprovinz/trialyard:latest</Repository>
+  <Registry>https://github.com/junkerderprovinz/trialyard/pkgs/container/trialyard</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>true</Privileged>
+  <ReadMe>https://github.com/junkerderprovinz/trialyard/blob/main/README.md</ReadMe>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://github.com/junkerderprovinz/trialyard</Project>
+  <Overview>
+A permanent web desktop to test in, with a test bank beside it that runs your previews. The Selkies desktop streams a real Firefox and a real Google Chrome to your browser, so headful clicks, pointer lock and screenshots all work. The test bank is a Docker engine of its own inside the container, so whatever you try out runs there and never on your server.&#xD;
+&#xD;
+What you get:&#xD;
+• Firefox, Google Chrome and a terminal on the desktop, with git, curl, a C and C++ toolchain, Python 3, Node.js 24, Go and the system libraries Playwright needs.&#xD;
+• An NVIDIA card through the NVIDIA Container Runtime if you have one. Without it the desktop draws in software.&#xD;
+• A preview in one command: docker exec TrialYard testbank run &lt;name&gt; &lt;image&gt; [port] starts it at &lt;name&gt;.&lt;test bank domain&gt; behind the gate.&#xD;
+• The test bank page on port 8080 lists every preview with its link, its age and the time left, and keeps, restarts or removes it.&#xD;
+• A reaper that removes every preview, image and volume older than 48 hours unless you kept it, and logs each removal to /config/testbank.log.&#xD;
+&#xD;
+Notes:&#xD;
+• The test bank needs Privileged on, which this template sets. Without it the desktop runs alone.&#xD;
+• Keep /config on a pool path such as /mnt/cache/appdata/trialyard. The bank's images live in /config/docker, and Docker cannot use overlay2 on /mnt/user.&#xD;
+• With the default domain test.localhost, the browsers on the TrialYard desktop open every preview right away. To open them from other machines, point a wildcard DNS record and a wildcard proxy host at the gate port, and set that domain and https below.&#xD;
+• For an NVIDIA card, add --runtime=nvidia to Extra Parameters and fill in the two GPU variables.&#xD;
+• Open the desktop over HTTPS on port 3001 and accept the self-signed certificate once. Leave Desktop Username and Password empty to run without a login on a trusted LAN. The test bank page has no login, so keep it on your LAN.&#xD;
+• On a custom network such as br0 (ipvlan), previews only reach the internet through a second, bridged network. The README shows how.&#xD;
+&#xD;
+Source on GitHub: https://github.com/junkerderprovinz/trialyard&#xD;
+  </Overview>
+  <Category>Tools:Utilities Productivity:</Category>
+  <WebUI>https://[IP]:[PORT:3001]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/trialyard.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png</Icon>
+  <ExtraParams>--restart=unless-stopped --shm-size=1gb --memory=6g --pids-limit=4096</ExtraParams>
+
+  <!-- Ports -->
+  <Config Name="Desktop (HTTPS / Selkies)" Target="3001" Default="3001" Mode="tcp"
+          Description="HTTPS port of the Selkies desktop with a self-signed certificate. Browsers only allow clipboard access over HTTPS, so open this one and accept the certificate once."
+          Type="Port" Display="always" Required="true" Mask="false">3001</Config>
+
+  <Config Name="Desktop (HTTP / Selkies)" Target="3000" Default="3000" Mode="tcp"
+          Description="HTTP port of the Selkies desktop, for a reverse proxy that handles TLS in front of the container. Opened directly in a browser it shows a 'requires a secure connection (HTTPS)' error, so use port 3001 for that."
+          Type="Port" Display="always" Required="false" Mask="false">3000</Config>
+
+  <Config Name="Test bank page" Target="8080" Default="8080" Mode="tcp"
+          Description="The test bank page: every preview with its link, its age and the time left before the reaper, with Keep, Restart and Remove. It has no sign-in, so keep it on the LAN. It also answers at testbank.&lt;test bank domain&gt; through the gate."
+          Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+
+  <Config Name="Test bank gate" Target="80" Default="8081" Mode="tcp"
+          Description="The gate in front of the previews. It sends &lt;name&gt;.&lt;test bank domain&gt; to the preview of that name. Point a wildcard proxy host for the domain at this port. TLS ends at the proxy, so the gate speaks plain HTTP. The host side is 8081 because Unraid's own web interface holds port 80."
+          Type="Port" Display="always" Required="true" Mask="false">8081</Config>
+
+  <!-- Paths -->
+  <Config Name="AppData (/config)" Target="/config" Default="/mnt/cache/appdata/trialyard" Mode="rw"
+          Description="The desktop's state, the Firefox and Chrome profiles, GOPATH (/config/go), the npm global prefix (/config/npm-global), and the test bank's engine (/config/docker) and log (/config/testbank.log). Use a pool path, not /mnt/user: Docker cannot use overlay2 on the FUSE share and falls back to a driver that copies every layer in full. It is the only mount, so the desktop and the previews have no path to your shares."
+          Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/trialyard</Config>
+
+  <!-- Test bank -->
+  <Config Name="Test bank domain" Target="TESTBANK_DOMAIN" Default="test.localhost" Mode=""
+          Description="Previews answer at &lt;name&gt;.&lt;this domain&gt; and the test bank page at testbank.&lt;this domain&gt;. test.localhost works in the browsers on the TrialYard desktop with no DNS at all. For other machines, set a domain with a wildcard DNS record and a wildcard proxy host that points at the gate port."
+          Type="Variable" Display="always" Required="true" Mask="false">test.localhost</Config>
+
+  <Config Name="Test bank link scheme" Target="TESTBANK_SCHEME" Default="http|https" Mode=""
+          Description="The scheme of the preview links on the page and from testbank run: http for test.localhost, https once a proxy in front ends TLS for your own domain."
+          Type="Variable" Display="always" Required="false" Mask="false">http</Config>
+
+  <Config Name="Test bank lifetime" Target="TESTBANK_MAX_AGE" Default="48h" Mode=""
+          Description="How old an inner container, image or volume may get before the reaper removes it, as a duration such as 48h or 90m. Anything marked Keep, or started with the trialyard.keep=true label, stays."
+          Type="Variable" Display="always" Required="true" Mask="false">48h</Config>
+
+  <!-- GPU -->
+  <Config Name="GPU: NVIDIA_VISIBLE_DEVICES" Target="NVIDIA_VISIBLE_DEVICES" Default="" Mode=""
+          Description="Optional. Which NVIDIA cards the container sees, usually all. Needs the NVIDIA driver plugin and --runtime=nvidia in Extra Parameters. Leave it empty without a card, and the desktop draws in software."
+          Type="Variable" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="GPU: NVIDIA_DRIVER_CAPABILITIES" Target="NVIDIA_DRIVER_CAPABILITIES" Default="" Mode=""
+          Description="Optional. The driver features the container gets, usually compute,video,utility for nvidia-smi, NVENC and NVDEC. Leave it empty without a card."
+          Type="Variable" Display="always" Required="false" Mask="false"/>
+
+  <!-- Desktop login (Selkies) -->
+  <Config Name="Desktop Username" Target="CUSTOM_USER" Default="" Mode=""
+          Description="Optional. Username for the desktop login. Leave it empty together with the password for no login. Set both whenever the container is reachable from outside your LAN."
+          Type="Variable" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="Desktop Password" Target="PASSWORD" Default="" Mode=""
+          Description="Optional. Password for the desktop login. Leave it empty together with the username for no login."
+          Type="Variable" Display="always" Required="false" Mask="true"/>
+
+  <!-- Advanced env variables -->
+  <Config Name="Keyboard Layout (KEYBOARD_LAYOUT)" Target="KEYBOARD_LAYOUT"
+          Default="us|de|gb|fr|es|it|pt|nl|se|no|dk|fi|pl|cz|hu|ru|jp" Mode=""
+          Description="X keyboard layout for the streamed desktop."
+          Type="Variable" Display="always" Required="false" Mask="false">us</Config>
+
+  <Config Name="Timezone (TZ)" Target="TZ" Default="Europe/Vienna" Mode=""
+          Description="Container timezone for log times and file dates."
+          Type="Variable" Display="always" Required="false" Mask="false">Europe/Vienna</Config>
+
+  <Config Name="User ID (PUID)" Target="PUID" Default="99" Mode=""
+          Description="User ID the desktop session runs as. Default 99 (nobody on Unraid)."
+          Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+
+  <Config Name="Group ID (PGID)" Target="PGID" Default="100" Mode=""
+          Description="Group ID. Default 100 (users on Unraid)."
+          Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+
+  <Config Name="UMASK" Target="UMASK" Default="022" Mode=""
+          Description="Permission mask for new files."
+          Type="Variable" Display="advanced" Required="false" Mask="false">022</Config>
+
+  <Config Name="Dashboard Link" Target="homepage.href" Default="" Mode="" Description="The address you open TrialYard at in your browser, for example https://192.168.1.10:3001/. Dashboards that read container labels link to it." Type="Label" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list TrialYard under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="TrialYard" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">TrialYard</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="Test desktop and preview bank" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Test desktop and preview bank</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="TrialYard" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">TrialYard</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/trialyard/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="Test desktop and preview bank" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">Test desktop and preview bank</Config>
+
+</Container>

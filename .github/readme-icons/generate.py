@@ -18,8 +18,8 @@ Modes per app:
               flood-fill the outer background to transparent (inner white, e.g.
               inside the Standard Notes frame, is kept), crop
               to the logo and scale it to fill the tile, so no white is left over.
-              excalidraw is already transparent in its CA icon, so the flood-fill
-              finds nothing and only the crop-and-scale part applies.
+              excalidraw and trialyard are already transparent in their CA icons,
+              so the flood-fill finds nothing and only the crop-and-scale part applies.
   KEEP      - matrix, n8n, openhands, jdownloader, prusaslicer: colourful/dark
               marks that still read best on a clean white tile (no light-corner
               problem), left on a white rounded tile.
@@ -46,7 +46,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 TILE = {"krusader", "euro-office", "castleparcel", "featherdrop", "filebot", "opencloud", "stellarium", "seaweedfs",
         "cadcraft", "deckcraft", "designcraft", "effectcraft", "figcraft", "filmcraft", "gridcraft",
         "lightcraft", "pdfcraft", "photocraft", "soundcraft", "vectorcraft", "wordcraft"}
-FILL = {"standardnotes-server", "standardnotes-webui", "excalidraw"}
+FILL = {"standardnotes-server", "standardnotes-webui", "excalidraw", "trialyard"}
 APP = {"arrowloop", "bombvault", "bombvaultwidget", "cannoncommander", "firesquire", "knightloader", "parleyport", "shiplog", "towertorch", "trickwork"}
 KEEP = {"matrix", "n8n", "obsidian", "github-runner", "openhands", "jdownloader", "prusaslicer", "couchdb", "garage", "claper", "handbrake", "versitygw", "juicefs", "rustfs", "seafile", "silo", "securo", "rustdesk", "pocket-id", "qdrant", "postgresql", "weaviate", "milvus", "chroma", "mariadb", "redis"}
 ALL = sorted(TILE | FILL | KEEP | APP)
