@@ -50,6 +50,7 @@ const APPS = [
   // A black mark, recoloured on the dark ground for the same reason as VersityGW's.
   { slug: "pocket-id", name: { text: "Pocket ID" }, markDark: { 'fill="#000"': 'fill="#e6edf3"' },
     claim: "Passwords retired, passkeys on duty." },
+  { slug: "qdrant", name: { text: "Qdrant" }, claim: "Search by meaning, not by keyword." },
 ];
 const ONLY = process.argv.slice(2);
 const RUN = ONLY.length ? APPS.filter((a) => ONLY.includes(a.slug)) : APPS;

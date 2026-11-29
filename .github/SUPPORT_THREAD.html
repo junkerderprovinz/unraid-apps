@@ -254,6 +254,19 @@ so your databases and CORS settings survive an update.</p>
   <li><a href="https://github.com/junkerderprovinz/unraid-apps/blob/main/couchdb/README.md">Full README &amp; setup</a></li>
 </ul>
 
+<p><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png" alt="" width="40" height="40"></p>
+<h2>Qdrant</h2>
+<p>The vector database that many RAG and semantic search setups run on. The template maps
+both the storage and the snapshots folder to appdata, so collections and the snapshots you
+take survive an update and end up in your backups.</p>
+<ul>
+  <li>Set an API key before you store anything. Without one, anyone on your network can read and delete your collections</li>
+  <li>Port 6333 serves the HTTP API and the dashboard at <code>/dashboard</code>, 6334 the gRPC API</li>
+  <li>In Community Applications: <a href="https://ca.unraid.net/apps?q=qdrant">Qdrant</a></li>
+  <li>Image: <code>qdrant/qdrant:latest</code></li>
+  <li><a href="https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md">Full README &amp; setup</a></li>
+</ul>
+
 <p><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/rustfs/icon.png" alt="" width="40" height="40"></p>
 <h2>RustFS</h2>
 <p>An S3-compatible object store written in Rust, one of the alternatives to MinIO's open

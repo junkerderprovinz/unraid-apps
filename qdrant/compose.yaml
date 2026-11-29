@@ -1,0 +1,29 @@
+# Built from the Unraid template in junkerderprovinz/unraid-apps by
+# .github/gen-compose.py. Change the template there, not this file.
+#
+# Folders are created next to this file on the first start. Point the ones
+# that hold your own files (downloads, storage and the like) at real folders
+# first, and fill in every value marked "required".
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - "./appdata/storage:/qdrant/storage"
+      - "./appdata/snapshots:/qdrant/snapshots"
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    labels:
+      homepage.href: ""
+      homepage.group: Tools
+      homepage.name: Qdrant
+      homepage.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png"
+      homepage.description: "Vector database for semantic search"
+      glance.name: Qdrant
+      glance.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png"
+      glance.description: "Vector database for semantic search"

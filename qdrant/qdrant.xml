@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Qdrant</Name>
+  <Repository>qdrant/qdrant:latest</Repository>
+  <Registry>https://hub.docker.com/r/qdrant/qdrant</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://qdrant.tech</Project>
+  <ReadMe>https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md</ReadMe>
+  <Overview>Qdrant is a vector database. It stores embeddings together with a JSON payload and finds the closest matches in milliseconds. RAG pipelines look up their context there, and AI agents keep their long-term memory in it. This is the official qdrant/qdrant image, with the HTTP API and the web dashboard on port 6333 and gRPC on port 6334.&#xD;&#xD;Both folders Qdrant writes to are mapped to appdata: the collections in /qdrant/storage and the snapshots in /qdrant/snapshots. A snapshot you take lands next to your data and in your backups instead of inside the container, where the next update would delete it.&#xD;&#xD;Set an API key before you store anything. Without one, anyone on your network can read, change and delete every collection. Clients send the key in the api-key header or as a bearer token, and the dashboard asks for it once. A second, read-only key is there for apps that only search. The anonymous usage report Qdrant sends by default is turned off.&#xD;&#xD;Compared with the other Qdrant template in Community Applications, this one adds the gRPC port, the snapshots folder, fields for both API keys, the telemetry switch, a WebUI link to the dashboard and labels for dashboards such as Homepage and Glance.&#xD;&#xD;Detailed README (API key, connecting a client, snapshots and backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md</Overview>
+  <Category>Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:6333]/dashboard</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/qdrant.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>If this template helps you, consider buying me a coffee.</DonateText>
+  <DonateLink>https://buymeacoffee.com/junkerderprovinz</DonateLink>
+  <Requires>Set an API key below before you store anything. Without one, anyone on your network can read and delete your collections. Generate one in the Unraid terminal with: openssl rand -hex 32</Requires>
+
+  <Config Name="WebUI / API Port" Target="6333" Default="6333" Mode="tcp" Description="The HTTP API and the web dashboard (at /dashboard). The Python, JavaScript and other client libraries connect here by default." Type="Port" Display="always" Required="true" Mask="false">6333</Config>
+
+  <Config Name="gRPC Port" Target="6334" Default="6334" Mode="tcp" Description="The gRPC API. Only clients set to prefer gRPC use it, for example for large uploads. It takes the same API key." Type="Port" Display="advanced" Required="false" Mask="false">6334</Config>
+
+  <Config Name="Storage" Target="/qdrant/storage" Default="/mnt/user/appdata/qdrant/storage" Mode="rw" Description="Every collection with its vectors, payloads and indexes. Keep it mapped, or the collections are gone after the next recreate or update. A cache pool or SSD makes searches noticeably faster than the array." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/qdrant/storage</Config>
+
+  <Config Name="Snapshots" Target="/qdrant/snapshots" Default="/mnt/user/appdata/qdrant/snapshots" Mode="rw" Description="Where Qdrant writes the snapshots you create of a collection or of the whole storage. Mapped so they end up in appdata and your backups. Unmapped, they stay inside the container and an update deletes them." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/qdrant/snapshots</Config>
+
+  <Config Name="API Key" Target="QDRANT__SERVICE__API_KEY" Default="" Mode="" Description="Strongly recommended. Every request then has to send this key in the api-key header, and the dashboard asks for it once. Without it anyone on your network can read and delete your collections. Generate one with: openssl rand -hex 32" Type="Variable" Display="always" Required="false" Mask="true"/>
+
+  <Config Name="Read-only API Key" Target="QDRANT__SERVICE__READ_ONLY_API_KEY" Default="" Mode="" Description="Optional. A second key that can search and read but not write or delete, for an app that only queries. Set it together with the API Key above: on its own, nothing can write at all." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+
+  <Config Name="Disable Telemetry" Target="QDRANT__TELEMETRY_DISABLED" Default="true" Mode="" Description="Qdrant sends an anonymous usage report to its developers unless this is true. Set it to false if you want to send it." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+
+  <Config Name="Dashboard Link" Target="homepage.href" Default="" Mode="" Description="The address you open Qdrant at in your browser, for example http://192.168.1.10:6333/dashboard. Dashboards that read container labels link to it." Type="Label" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list Qdrant under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="Qdrant" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Qdrant</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="Vector database for semantic search" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Vector database for semantic search</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Qdrant" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Qdrant</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="Vector database for semantic search" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">Vector database for semantic search</Config>
+
+</Container>
