@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Redis</Name>
+  <Repository>redis:8</Repository>
+  <Registry>https://hub.docker.com/_/redis</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://redis.io</Project>
+  <ReadMe>https://github.com/junkerderprovinz/unraid-apps/blob/main/redis/README.md</ReadMe>
+  <Overview>Redis is the in-memory data store that apps such as Nextcloud, Immich, Paperless-ngx and Authentik use as their cache, queue and session store. Redis 8 also brings JSON, time series and vector search, so it can serve as a small vector store for AI tools too. This is the official redis image on the 8 tag, which follows every Redis 8 release, with the server on port 6379.&#xD;&#xD;The data lives in /data, which is mapped to appdata, and append-only persistence is switched on with redis-server --appendonly yes in Post Arguments. Redis then logs every write to disk, so a restart or an update loses at most about one second of writes instead of everything since the last snapshot.&#xD;&#xD;There is no password by default, so anyone on your network can read and change the data. To require one, add --requirepass followed by the password to Post Arguments.&#xD;&#xD;Detailed README (password, connecting, persistence, backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/redis/README.md</Overview>
+  <Category>Tools:Utilities</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/redis.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs>redis-server --appendonly yes</PostArgs>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>If this template helps you, consider buying me a coffee.</DonateText>
+  <DonateLink>https://buymeacoffee.com/junkerderprovinz</DonateLink>
+  <Requires>Redis has no password by default. To require one, add --requirepass followed by the password to Post Arguments (Advanced View), for example: redis-server --appendonly yes --requirepass yourpassword</Requires>
+
+  <Config Name="Redis Port" Target="6379" Default="6379" Mode="tcp" Description="Where apps and clients such as redis-cli or Redis Insight connect." Type="Port" Display="always" Required="true" Mask="false">6379</Config>
+
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/redis" Mode="rw" Description="The snapshot and the append-only log. Keep it mapped, or the data is gone after the next recreate or update." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/redis</Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list Redis under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="Redis" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Redis</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="In-memory data store" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">In-memory data store</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Redis" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Redis</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="In-memory data store" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">In-memory data store</Config>
+
+</Container>

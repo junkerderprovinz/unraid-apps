@@ -1,0 +1,25 @@
+# Built from the Unraid template in junkerderprovinz/unraid-apps by
+# .github/gen-compose.py. Change the template there, not this file.
+#
+# Folders are created next to this file on the first start. Point the ones
+# that hold your own files (downloads, storage and the like) at real folders
+# first, and fill in every value marked "required".
+
+services:
+  redis:
+    image: redis:8
+    container_name: redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - "./appdata:/data"
+    labels:
+      homepage.group: Tools
+      homepage.name: Redis
+      homepage.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/icon.png"
+      homepage.description: "In-memory data store"
+      glance.name: Redis
+      glance.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/icon.png"
+      glance.description: "In-memory data store"
+    command: "redis-server --appendonly yes"

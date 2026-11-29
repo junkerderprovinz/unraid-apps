@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/junkerderprovinz/unraid-apps/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/unraid-apps/validate.yml?branch=main&label=Validate&style=for-the-badge&logo=githubactions&logoColor=white" alt="Validate" height="36"></a>&nbsp;
-  <a href="#apps"><img src="https://img.shields.io/badge/Templates-58-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
+  <a href="#apps"><img src="https://img.shields.io/badge/Templates-59-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/unraid-apps/commits/main"><img src="https://img.shields.io/github/last-commit/junkerderprovinz/unraid-apps?branch=main&style=for-the-badge&logo=git&logoColor=white&label=Updated" alt="Last commit" height="36"></a>&nbsp;
   <a href="https://unraid.net"><img src="https://img.shields.io/badge/Unraid-Templates-f15a2c?style=for-the-badge&logo=unraid&logoColor=white" alt="Unraid" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License" height="36"></a>
@@ -365,6 +365,13 @@ PostgreSQL 19 with pgvector on the official image, with the data folder mapped t
 
 **[Qdrant](qdrant/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/compose.yaml)<br>
 The vector database for RAG and semantic search, on the official image with storage and snapshots in appdata and a field for an API key.
+
+<br clear="all">
+
+<img src=".github/readme-icons/redis.png" width="84" align="left" alt="Redis">
+
+**[Redis](redis/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/redis/compose.yaml)<br>
+Redis 8 on the official image, with append-only persistence switched on and its data in appdata.
 
 <br clear="all">
 
