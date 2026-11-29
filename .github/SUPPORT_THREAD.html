@@ -267,6 +267,19 @@ take survive an update and end up in your backups.</p>
   <li><a href="https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md">Full README &amp; setup</a></li>
 </ul>
 
+<p><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/postgresql/icon.png" alt="" width="40" height="40"></p>
+<h2>PostgreSQL</h2>
+<p>PostgreSQL 19 on the official pgvector image, so the same server holds the databases of
+your apps and the embeddings of a RAG setup. The data folder is mapped the way PostgreSQL 18
+and later expect it, and the major version stays pinned until you decide to upgrade.</p>
+<ul>
+  <li>Set the superuser password before the first start. PostgreSQL reads it only once, when it creates the cluster</li>
+  <li>Run <code>CREATE EXTENSION vector;</code> once in each database that should store vectors</li>
+  <li>In Community Applications: <a href="https://ca.unraid.net/apps?q=postgresql">PostgreSQL</a></li>
+  <li>Image: <code>pgvector/pgvector:pg19</code></li>
+  <li><a href="https://github.com/junkerderprovinz/unraid-apps/blob/main/postgresql/README.md">Full README &amp; setup</a></li>
+</ul>
+
 <p><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/rustfs/icon.png" alt="" width="40" height="40"></p>
 <h2>RustFS</h2>
 <p>An S3-compatible object store written in Rust, one of the alternatives to MinIO's open

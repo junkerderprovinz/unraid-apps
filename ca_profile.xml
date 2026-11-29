@@ -8,8 +8,9 @@
     Krusader, Obsidian, PrusaSlicer, Stellarium, Matrix, OpenCloud, HandBrake, StrawDroid,
     Excalidraw, Euro Office, Garage, JuiceFS and RustDesk, plus the thirteen ArtCraft apps
     from CADCraft to WordCraft, one image each. Thin wrappers over an upstream
-    image: CouchDB, OpenHands, Standard Notes Server, Standard Notes Web UI, n8n,
-    Claper, SeaweedFS, VersityGW, RustFS, Silo, Pocket ID and Qdrant. Plugins: BombVault Widget, ShipLog
+    image: CouchDB, OpenHands, Standard Notes Server, Standard Notes Web UI, n8n, Claper,
+    SeaweedFS, VersityGW, RustFS, Silo, Pocket ID, Qdrant and PostgreSQL.
+    Plugins: BombVault Widget, ShipLog
     and FireSquire. Each app folder has its own template, icon and README; images
     and full source live in their per-app repositories. Maintained by
     junkerderprovinz; support via the per-app Unraid forum threads.

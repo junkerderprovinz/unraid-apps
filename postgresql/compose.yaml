@@ -1,0 +1,28 @@
+# Built from the Unraid template in junkerderprovinz/unraid-apps by
+# .github/gen-compose.py. Change the template there, not this file.
+#
+# Folders are created next to this file on the first start. Point the ones
+# that hold your own files (downloads, storage and the like) at real folders
+# first, and fill in every value marked "required".
+
+services:
+  postgresql:
+    image: pgvector/pgvector:pg19
+    container_name: postgresql
+    restart: unless-stopped
+    shm_size: 1g
+    ports:
+      - "5432:5432"
+    volumes:
+      - "./appdata:/var/lib/postgresql"
+    environment:
+      POSTGRES_PASSWORD: ""  # required
+      POSTGRES_USER: postgres
+    labels:
+      homepage.group: Tools
+      homepage.name: PostgreSQL
+      homepage.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/postgresql/icon.png"
+      homepage.description: "Relational database with pgvector"
+      glance.name: PostgreSQL
+      glance.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/postgresql/icon.png"
+      glance.description: "Relational database with pgvector"
