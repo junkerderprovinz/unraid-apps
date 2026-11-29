@@ -104,6 +104,13 @@ A complete Matrix homeserver in one container: Synapse, coturn, Element Web and 
 
 <br clear="all">
 
+<img src=".github/readme-icons/obsidian.png" width="84" align="left" alt="Obsidian">
+
+**[Obsidian](https://github.com/junkerderprovinz/obsidian#readme)** · [Docker compose](https://github.com/junkerderprovinz/obsidian/blob/main/compose.yaml)<br>
+The Obsidian notes app in your browser on a fast Selkies web desktop, with Self-hosted LiveSync and the Local REST API with MCP built in.
+
+<br clear="all">
+
 <img src=".github/readme-icons/opencloud.png" width="84" align="left" alt="OpenCloud">
 
 **[OpenCloud](https://github.com/junkerderprovinz/opencloud#readme)** · [Docker compose](https://github.com/junkerderprovinz/opencloud/blob/main/compose.yaml)<br>

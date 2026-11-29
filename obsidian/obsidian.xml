@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Obsidian</Name>
+  <Beta>false</Beta>
+  <Repository>junkerderprovinz/obsidian:latest</Repository>
+  <Registry>https://hub.docker.com/r/junkerderprovinz/obsidian</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <ReadMe>https://github.com/junkerderprovinz/obsidian/blob/main/README.md</ReadMe>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://obsidian.md/</Project>
+  <Overview>
+Obsidian, the note-taking app, on a Selkies web desktop. The full Obsidian desktop app runs in the container and streams to your browser as H.264 video, so your vault lives on your server and opens from any device without a VNC client. Built for amd64 and arm64.&#xD;
+&#xD;
+What you get:&#xD;
+• Obsidian from its official release, opening maximized in the browser tab with nothing else around it. Community plugins and themes work as on a desktop.&#xD;
+• Self-hosted LiveSync on board: name your CouchDB below and the first start sets it up in your vault, end-to-end encrypted with your passphrase. Without a CouchDB it stays off.&#xD;
+• The Local REST API with MCP on board, on ports 27123 (HTTP) and 27124 (HTTPS), so scripts and AI tools can reach your notes at http://[IP]:27123/mcp/. The API key can come from this template.&#xD;
+• A health check on the REST API. When it stops answering twice in a row, the container restarts Obsidian, not itself.&#xD;
+• Obsidian and both plugins update with the image only, never behind your back.&#xD;
+&#xD;
+Notes:&#xD;
+• Open the WebUI over HTTPS on port 3001 and accept the self-signed certificate once. Port 3000 (HTTP) is for a reverse proxy that handles TLS, the Selkies client refuses to start over plain HTTP.&#xD;
+• On the first start Obsidian asks whether you trust the vault's plugins. Click Trust author and enable plugins, or the REST API and LiveSync stay off.&#xD;
+• An appdata folder from linuxserver/obsidian works as it is. A vault that already syncs keeps its own LiveSync settings.&#xD;
+• Leave WebUI Username and Password empty to run without a login on a trusted LAN. Set both to turn on the login, which you want whenever the container is reachable from outside.&#xD;
+&#xD;
+Source on GitHub: https://github.com/junkerderprovinz/obsidian&#xD;
+  </Overview>
+  <Category>Productivity: Tools:</Category>
+  <WebUI>https://[IP]:[PORT:3001]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/obsidian.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png</Icon>
+  <ExtraParams>--restart=unless-stopped --shm-size=1gb --memory=2g --cpus=2</ExtraParams>
+
+  <!-- Ports -->
+  <Config Name="WebUI Port (HTTPS / Selkies)" Target="3001" Default="3001" Mode="tcp"
+          Description="HTTPS port of the Selkies WebUI with a self-signed certificate. Open this one in the browser and accept the certificate once."
+          Type="Port" Display="always" Required="true" Mask="false">3001</Config>
+
+  <Config Name="WebUI Port (HTTP / Selkies)" Target="3000" Default="3000" Mode="tcp"
+          Description="HTTP port of the Selkies WebUI, for a reverse proxy that handles TLS in front of the container. Opened directly in a browser it shows a 'requires a secure connection (HTTPS)' error, so use port 3001 for that."
+          Type="Port" Display="always" Required="false" Mask="false">3000</Config>
+
+  <Config Name="REST API Port (HTTP / MCP)" Target="27123" Default="27123" Mode="tcp"
+          Description="HTTP port of the Local REST API. MCP clients connect to http://[IP]:27123/mcp/ with the API key as a bearer token."
+          Type="Port" Display="always" Required="false" Mask="false">27123</Config>
+
+  <Config Name="REST API Port (HTTPS)" Target="27124" Default="27124" Mode="tcp"
+          Description="HTTPS port of the Local REST API, with the plugin's own self-signed certificate."
+          Type="Port" Display="always" Required="false" Mask="false">27124</Config>
+
+  <!-- Paths -->
+  <Config Name="AppData (/config)" Target="/config" Default="/mnt/user/appdata/obsidian" Mode="rw"
+          Description="Obsidian's settings and the desktop session. A new vault is created in /config/vault unless you map one below."
+          Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/obsidian</Config>
+
+  <Config Name="Vault (/config/vault)" Target="/config/vault" Default="" Mode="rw"
+          Description="Optional. A share for the vault, so your notes live outside appdata. Leave it empty to keep the vault in appdata. Map it before the first start, since Obsidian opens /config/vault on a new appdata folder."
+          Type="Path" Display="always" Required="false" Mask="false"></Config>
+
+  <!-- Self-hosted LiveSync -->
+  <Config Name="LiveSync: CouchDB URL" Target="LIVESYNC_COUCHDB_URL" Default="" Mode=""
+          Description="Address of your CouchDB, such as http://192.168.1.20:5984. Set it, and the next start sets up LiveSync in every vault that has no LiveSync settings yet. Leave it empty to keep LiveSync off."
+          Type="Variable" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="LiveSync: database" Target="LIVESYNC_COUCHDB_DATABASE" Default="obsidian" Mode=""
+          Description="The CouchDB database the vault syncs to."
+          Type="Variable" Display="always" Required="false" Mask="false">obsidian</Config>
+
+  <Config Name="LiveSync: CouchDB user" Target="LIVESYNC_COUCHDB_USER" Default="" Mode=""
+          Description="A CouchDB user with access to that database."
+          Type="Variable" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="LiveSync: CouchDB password" Target="LIVESYNC_COUCHDB_PASSWORD" Default="" Mode=""
+          Description="That user's password."
+          Type="Variable" Display="always" Required="false" Mask="true"/>
+
+  <Config Name="LiveSync: encryption passphrase" Target="LIVESYNC_PASSPHRASE" Default="" Mode=""
+          Description="The end-to-end encryption passphrase, the same one as on your other devices. Leave it empty for no encryption."
+          Type="Variable" Display="always" Required="false" Mask="true"/>
+
+  <!-- Local REST API -->
+  <Config Name="REST API key" Target="REST_API_KEY" Default="" Mode=""
+          Description="Optional. The key the Local REST API and its MCP endpoint accept. Set, it is written into the vault on every start. Empty, the vault keeps its own key, and a new vault gets a random one that you find in the plugin's settings."
+          Type="Variable" Display="always" Required="false" Mask="true"/>
+
+  <!-- WebUI auth (Selkies) -->
+  <Config Name="WebUI Username" Target="CUSTOM_USER" Default="" Mode=""
+          Description="Username for the WebUI login. Leave it empty together with the password to run without a login."
+          Type="Variable" Display="always" Required="false" Mask="false"/>
+
+  <Config Name="WebUI Password" Target="PASSWORD" Default="" Mode=""
+          Description="Password for the WebUI login. Leave it empty together with the username to run without a login. Set it whenever the container is reachable from outside your LAN."
+          Type="Variable" Display="always" Required="false" Mask="true"/>
+
+  <!-- Advanced env variables -->
+  <Config Name="Timezone (TZ)" Target="TZ" Default="Europe/Vienna" Mode=""
+          Description="Container timezone for log times and file dates. The LSIO base manages /etc/localtime from this value, so set it here rather than mounting /etc/localtime."
+          Type="Variable" Display="always" Required="false" Mask="false">Europe/Vienna</Config>
+
+  <Config Name="User ID (PUID)" Target="PUID" Default="99" Mode=""
+          Description="User ID Obsidian runs as. Default 99 (nobody on Unraid)."
+          Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+
+  <Config Name="Group ID (PGID)" Target="PGID" Default="100" Mode=""
+          Description="Group ID. Default 100 (users on Unraid)."
+          Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+
+  <Config Name="UMASK" Target="UMASK" Default="022|000|002|077" Mode=""
+          Description="Permission mask for new notes and folders. 022 keeps them writable for Obsidian only. 000 lets every container user write them, for a vault share that other containers edit too."
+          Type="Variable" Display="advanced" Required="false" Mask="false">022</Config>
+
+  <Config Name="Dashboard Link" Target="homepage.href" Default="" Mode="" Description="The address you open Obsidian at in your browser, for example https://192.168.1.10:3001/. Dashboards that read container labels link to it." Type="Label" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Productivity" Mode="" Description="The section dashboards that read container labels list Obsidian under." Type="Label" Display="advanced" Required="false" Mask="false">Productivity</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="Obsidian" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Obsidian</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="Notes app on a web desktop" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Notes app on a web desktop</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Obsidian" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Obsidian</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/obsidian/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="Notes app on a web desktop" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">Notes app on a web desktop</Config>
+
+</Container>
