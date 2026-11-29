@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Weaviate</Name>
+  <Repository>semitechnologies/weaviate:latest</Repository>
+  <Registry>https://hub.docker.com/r/semitechnologies/weaviate</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://weaviate.io</Project>
+  <ReadMe>https://github.com/junkerderprovinz/unraid-apps/blob/main/weaviate/README.md</ReadMe>
+  <Overview>Weaviate is a vector database that stores your objects together with their embeddings and searches them by meaning, by keyword or both at once. RAG pipelines, semantic search and AI agents use it to find the right context. This is the official Weaviate image, with the REST API on port 8080 and gRPC on port 50051. The current Python and TypeScript clients need both.&#xD;&#xD;All data lives in /var/lib/weaviate, which is mapped to appdata. The node name is fixed to node1, because Weaviate's cluster state remembers it. With the default name, which changes on every recreate, the restarted container would no longer find its own data.&#xD;&#xD;An API key is required. Anonymous access is off, so every request has to send the key as a bearer token. No vectorizer model is bundled. You can send your own vectors, or let Weaviate call a model you already run, for example an embedding model in Ollama, through its text2vec-ollama module.&#xD;&#xD;Weaviate's anonymous usage report is turned off.&#xD;&#xD;Detailed README (API key, connecting a client, Ollama, backups, updating): https://github.com/junkerderprovinz/unraid-apps/blob/main/weaviate/README.md</Overview>
+  <Category>Tools:Utilities</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/weaviate.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>If this template helps you, consider buying me a coffee.</DonateText>
+  <DonateLink>https://buymeacoffee.com/junkerderprovinz</DonateLink>
+  <Requires>Set an API key below before the first start. Weaviate refuses every request without it. Generate one in the Unraid terminal with: openssl rand -hex 32</Requires>
+
+  <Config Name="REST API Port" Target="8080" Default="8080" Mode="tcp" Description="The REST and GraphQL API. Clients connect here, together with the gRPC port." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+
+  <Config Name="gRPC Port" Target="50051" Default="50051" Mode="tcp" Description="The gRPC API. The current Python and TypeScript clients use it for every search and import, so keep it mapped." Type="Port" Display="always" Required="true" Mask="false">50051</Config>
+
+  <Config Name="Data" Target="/var/lib/weaviate" Default="/mnt/user/appdata/weaviate" Mode="rw" Description="Every collection with its objects, vectors and indexes, plus the cluster state. Keep it mapped, or everything is gone after the next recreate or update. A pool such as the cache makes searches much faster than the array." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/weaviate</Config>
+
+  <Config Name="API Key" Target="AUTHENTICATION_APIKEY_ALLOWED_KEYS" Default="" Mode="" Description="Required. Clients send it as Authorization: Bearer followed by the key. Several keys can be listed, separated by commas. Generate one with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"/>
+
+  <Config Name="API Key User" Target="AUTHENTICATION_APIKEY_USERS" Default="admin" Mode="" Description="The user name the API key stands for in Weaviate's logs. With several keys, give one name for all of them or one name per key, in the same order." Type="Variable" Display="advanced" Required="false" Mask="false">admin</Config>
+
+  <Config Name="API Key Authentication" Target="AUTHENTICATION_APIKEY_ENABLED" Default="true" Mode="" Description="Turns the API key check on. Leave it on." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+
+  <Config Name="Anonymous Access" Target="AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED" Default="false" Mode="" Description="With true, requests without a key are let in too, and anyone on your network can read and delete your data." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+
+  <Config Name="Data Path" Target="PERSISTENCE_DATA_PATH" Default="/var/lib/weaviate" Mode="" Description="Where Weaviate writes inside the container. Leave it on the folder mapped above." Type="Variable" Display="advanced" Required="false" Mask="false">/var/lib/weaviate</Config>
+
+  <Config Name="Node Name" Target="CLUSTER_HOSTNAME" Default="node1" Mode="" Description="The name Weaviate stores its cluster state under. Keep it fixed: if it changes, Weaviate no longer finds its existing data." Type="Variable" Display="advanced" Required="false" Mask="false">node1</Config>
+
+  <Config Name="Default Vectorizer" Target="DEFAULT_VECTORIZER_MODULE" Default="none" Mode="" Description="With none, each collection either brings its own vectors or names its vectorizer, such as text2vec-ollama, when you create it." Type="Variable" Display="advanced" Required="false" Mask="false">none</Config>
+
+  <Config Name="Modules" Target="ENABLE_MODULES" Default="text2vec-ollama,generative-ollama" Mode="" Description="Modules that talk to a model you run yourself. The Ollama pair lets a collection embed and generate with models in your own Ollama. Nothing is sent anywhere until a collection names a module." Type="Variable" Display="advanced" Required="false" Mask="false">text2vec-ollama,generative-ollama</Config>
+
+  <Config Name="API-based Modules" Target="ENABLE_API_BASED_MODULES" Default="true" Mode="" Description="Lets collections use hosted model providers such as OpenAI, Cohere or Google with your own key for them. Nothing is sent anywhere until a collection names one." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+
+  <Config Name="Disable Telemetry" Target="DISABLE_TELEMETRY" Default="true" Mode="" Description="Weaviate sends an anonymous usage report to its developers unless this is true." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list Weaviate under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="Weaviate" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Weaviate</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="Vector database for semantic search" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Vector database for semantic search</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Weaviate" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Weaviate</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="Vector database for semantic search" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">Vector database for semantic search</Config>
+
+</Container>

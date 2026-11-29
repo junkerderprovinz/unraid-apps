@@ -52,6 +52,7 @@ const APPS = [
     claim: "Passwords retired, passkeys on duty." },
   { slug: "qdrant", name: { text: "Qdrant" }, claim: "Search by meaning, not by keyword." },
   { slug: "postgresql", name: { text: "PostgreSQL" }, claim: "The elephant never forgets, vectors included." },
+  { slug: "weaviate", name: { text: "Weaviate" }, claim: "Objects and vectors, filed side by side." },
 ];
 const ONLY = process.argv.slice(2);
 const RUN = ONLY.length ? APPS.filter((a) => ONLY.includes(a.slug)) : APPS;

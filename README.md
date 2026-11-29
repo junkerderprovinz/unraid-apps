@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/junkerderprovinz/unraid-apps/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/unraid-apps/validate.yml?branch=main&label=Validate&style=for-the-badge&logo=githubactions&logoColor=white" alt="Validate" height="36"></a>&nbsp;
-  <a href="#apps"><img src="https://img.shields.io/badge/Templates-54-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
+  <a href="#apps"><img src="https://img.shields.io/badge/Templates-55-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/unraid-apps/commits/main"><img src="https://img.shields.io/github/last-commit/junkerderprovinz/unraid-apps?branch=main&style=for-the-badge&logo=git&logoColor=white&label=Updated" alt="Last commit" height="36"></a>&nbsp;
   <a href="https://unraid.net"><img src="https://img.shields.io/badge/Unraid-Templates-f15a2c?style=for-the-badge&logo=unraid&logoColor=white" alt="Unraid" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License" height="36"></a>
@@ -372,6 +372,13 @@ The official Standard Notes web client, self-hosted next to your own sync server
 
 **[VersityGW](versitygw/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/versitygw/compose.yaml)<br>
 An S3 API in front of a share you already have: top-level folders become buckets, and every file stays readable over SMB and NFS at the same time.
+
+<br clear="all">
+
+<img src=".github/readme-icons/weaviate.png" width="84" align="left" alt="Weaviate">
+
+**[Weaviate](weaviate/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/weaviate/compose.yaml)<br>
+The vector database for semantic and hybrid search, on the official image with a required API key, its data in appdata and the Ollama modules for embeddings.
 
 <br clear="all">
 

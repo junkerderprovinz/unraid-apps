@@ -1,0 +1,36 @@
+# Built from the Unraid template in junkerderprovinz/unraid-apps by
+# .github/gen-compose.py. Change the template there, not this file.
+#
+# Folders are created next to this file on the first start. Point the ones
+# that hold your own files (downloads, storage and the like) at real folders
+# first, and fill in every value marked "required".
+
+services:
+  weaviate:
+    image: semitechnologies/weaviate:latest
+    container_name: weaviate
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    volumes:
+      - "./appdata:/var/lib/weaviate"
+    environment:
+      AUTHENTICATION_APIKEY_ALLOWED_KEYS: ""  # required
+      AUTHENTICATION_APIKEY_USERS: admin
+      AUTHENTICATION_APIKEY_ENABLED: "true"
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "false"
+      PERSISTENCE_DATA_PATH: /var/lib/weaviate
+      CLUSTER_HOSTNAME: node1
+      DEFAULT_VECTORIZER_MODULE: none
+      ENABLE_MODULES: "text2vec-ollama,generative-ollama"
+      ENABLE_API_BASED_MODULES: "true"
+      DISABLE_TELEMETRY: "true"
+    labels:
+      homepage.group: Tools
+      homepage.name: Weaviate
+      homepage.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png"
+      homepage.description: "Vector database for semantic search"
+      glance.name: Weaviate
+      glance.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png"
+      glance.description: "Vector database for semantic search"

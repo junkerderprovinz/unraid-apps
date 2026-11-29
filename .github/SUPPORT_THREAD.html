@@ -280,6 +280,19 @@ and later expect it, and the major version stays pinned until you decide to upgr
   <li><a href="https://github.com/junkerderprovinz/unraid-apps/blob/main/postgresql/README.md">Full README &amp; setup</a></li>
 </ul>
 
+<p><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png" alt="" width="40" height="40"></p>
+<h2>Weaviate</h2>
+<p>A vector database that searches by meaning, by keyword or both. The template requires an API
+key, keeps the data in appdata and fixes the node name, so Weaviate still finds its data after
+a recreate.</p>
+<ul>
+  <li>Port 8080 serves the REST API and 50051 the gRPC API. The current clients need both</li>
+  <li>No model is bundled. A collection can embed with a model in your own Ollama through <code>text2vec-ollama</code></li>
+  <li>In Community Applications: <a href="https://ca.unraid.net/apps?q=weaviate">Weaviate</a></li>
+  <li>Image: <code>semitechnologies/weaviate:latest</code></li>
+  <li><a href="https://github.com/junkerderprovinz/unraid-apps/blob/main/weaviate/README.md">Full README &amp; setup</a></li>
+</ul>
+
 <p><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/rustfs/icon.png" alt="" width="40" height="40"></p>
 <h2>RustFS</h2>
 <p>An S3-compatible object store written in Rust, one of the alternatives to MinIO's open
