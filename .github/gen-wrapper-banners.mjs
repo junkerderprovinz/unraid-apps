@@ -54,6 +54,7 @@ const APPS = [
   { slug: "postgresql", name: { text: "PostgreSQL" }, claim: "The elephant never forgets, vectors included." },
   { slug: "weaviate", name: { text: "Weaviate" }, claim: "Objects and vectors, filed side by side." },
   { slug: "milvus", name: { text: "Milvus" }, claim: "Billions of vectors, one container." },
+  { slug: "chroma", name: { text: "Chroma" }, claim: "Embeddings in, answers out." },
 ];
 const ONLY = process.argv.slice(2);
 const RUN = ONLY.length ? APPS.filter((a) => ONLY.includes(a.slug)) : APPS;

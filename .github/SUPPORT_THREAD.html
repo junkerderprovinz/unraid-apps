@@ -306,6 +306,18 @@ and both config files live in appdata.</p>
   <li><a href="https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md">Full README &amp; setup</a></li>
 </ul>
 
+<p><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/chroma/icon.png" alt="" width="40" height="40"></p>
+<h2>Chroma</h2>
+<p>The embedding database many RAG tutorials start with. The template maps <code>/data</code>, the
+folder the current Chroma server writes to, so your collections survive an update.</p>
+<ul>
+  <li>Chroma 1.x has no sign-in of its own. Keep port 8000 on your LAN and never forward it</li>
+  <li>The API listens on port 8000, with its reference at <code>/docs</code></li>
+  <li>In Community Applications: <a href="https://ca.unraid.net/apps?q=chroma">Chroma</a></li>
+  <li>Image: <code>chromadb/chroma:latest</code></li>
+  <li><a href="https://github.com/junkerderprovinz/unraid-apps/blob/main/chroma/README.md">Full README &amp; setup</a></li>
+</ul>
+
 <p><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/rustfs/icon.png" alt="" width="40" height="40"></p>
 <h2>RustFS</h2>
 <p>An S3-compatible object store written in Rust, one of the alternatives to MinIO's open

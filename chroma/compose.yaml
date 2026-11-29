@@ -1,0 +1,27 @@
+# Built from the Unraid template in junkerderprovinz/unraid-apps by
+# .github/gen-compose.py. Change the template there, not this file.
+#
+# Folders are created next to this file on the first start. Point the ones
+# that hold your own files (downloads, storage and the like) at real folders
+# first, and fill in every value marked "required".
+
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: chroma
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - "./appdata:/data"
+    environment:
+      CHROMA_ALLOW_RESET: "false"
+      CHROMA_MAX_PAYLOAD_SIZE_BYTES: "41943040"
+    labels:
+      homepage.group: Tools
+      homepage.name: Chroma
+      homepage.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/chroma/icon.png"
+      homepage.description: "Embedding database for RAG"
+      glance.name: Chroma
+      glance.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/chroma/icon.png"
+      glance.description: "Embedding database for RAG"

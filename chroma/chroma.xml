@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Chroma</Name>
+  <Repository>chromadb/chroma:latest</Repository>
+  <Registry>https://hub.docker.com/r/chromadb/chroma</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://www.trychroma.com</Project>
+  <ReadMe>https://github.com/junkerderprovinz/unraid-apps/blob/main/chroma/README.md</ReadMe>
+  <Overview>Chroma is the open-source embedding database that many RAG tutorials, LangChain and LlamaIndex examples start with. It stores documents together with their embeddings and metadata and finds the closest ones to a query. This is the official chromadb/chroma image, with the API on port 8000.&#xD;&#xD;The current Chroma server keeps its data in /data, which is mapped to appdata, so your collections survive an update.&#xD;&#xD;Chroma 1.x has no sign-in of its own. Anyone who can reach port 8000 can read and delete every collection, so keep it on your LAN and never forward the port. If it has to be reachable from outside, put a reverse proxy with authentication in front of it.&#xD;&#xD;Compared with the other Chroma template in Community Applications, this one maps /data, the folder the current image writes to, and adds the reset switch, the request size limit and labels for dashboards such as Homepage and Glance.&#xD;&#xD;Detailed README (security, connecting a client, backups, updating): https://github.com/junkerderprovinz/unraid-apps/blob/main/chroma/README.md</Overview>
+  <Category>Tools:Utilities</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/chroma/chroma.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/chroma/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>If this template helps you, consider buying me a coffee.</DonateText>
+  <DonateLink>https://buymeacoffee.com/junkerderprovinz</DonateLink>
+  <Requires>Chroma has no password or API key of its own. Anyone who can reach port 8000 can read and delete your collections, so never forward the port to the internet.</Requires>
+
+  <Config Name="API Port" Target="8000" Default="8000" Mode="tcp" Description="The Chroma API. The Python and JavaScript clients connect here." Type="Port" Display="always" Required="true" Mask="false">8000</Config>
+
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/chroma" Mode="rw" Description="Every collection with its documents, embeddings and indexes. Keep it mapped, or the collections are gone after the next recreate or update. A pool such as the cache makes searches faster than the array." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/chroma</Config>
+
+  <Config Name="Allow Reset" Target="CHROMA_ALLOW_RESET" Default="false" Mode="" Description="With true, a client may wipe the whole database with a single reset call. Leave it false unless a test setup needs it." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+
+  <Config Name="Max Request Size" Target="CHROMA_MAX_PAYLOAD_SIZE_BYTES" Default="41943040" Mode="" Description="The largest request Chroma accepts, in bytes. The default is 40 MiB. Raise it if large batch imports fail." Type="Variable" Display="advanced" Required="false" Mask="false">41943040</Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list Chroma under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="Chroma" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Chroma</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/chroma/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/chroma/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="Embedding database for RAG" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Embedding database for RAG</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Chroma" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Chroma</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/chroma/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/chroma/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="Embedding database for RAG" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">Embedding database for RAG</Config>
+
+</Container>

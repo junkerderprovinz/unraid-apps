@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/junkerderprovinz/unraid-apps/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/unraid-apps/validate.yml?branch=main&label=Validate&style=for-the-badge&logo=githubactions&logoColor=white" alt="Validate" height="36"></a>&nbsp;
-  <a href="#apps"><img src="https://img.shields.io/badge/Templates-56-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
+  <a href="#apps"><img src="https://img.shields.io/badge/Templates-57-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/unraid-apps/commits/main"><img src="https://img.shields.io/github/last-commit/junkerderprovinz/unraid-apps?branch=main&style=for-the-badge&logo=git&logoColor=white&label=Updated" alt="Last commit" height="36"></a>&nbsp;
   <a href="https://unraid.net"><img src="https://img.shields.io/badge/Unraid-Templates-f15a2c?style=for-the-badge&logo=unraid&logoColor=white" alt="Unraid" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License" height="36"></a>
@@ -290,6 +290,13 @@ WordCraft on a Selkies web desktop, a word processor in the browser that opens a
 ## Wrappers
 
 *Thin templates over a third-party upstream image (no custom build). Full docs in each app's folder below.*
+
+<img src=".github/readme-icons/chroma.png" width="84" align="left" alt="Chroma">
+
+**[Chroma](chroma/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/chroma/compose.yaml)<br>
+The embedding database many RAG tutorials start with, on the official image with /data, the folder the current server writes to, in appdata.
+
+<br clear="all">
 
 <img src=".github/readme-icons/claper.png" width="84" align="left" alt="Claper">
 
