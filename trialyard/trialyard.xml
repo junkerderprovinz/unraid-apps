@@ -11,7 +11,7 @@
   <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
   <Project>https://github.com/junkerderprovinz/trialyard</Project>
   <Overview>
-A permanent web desktop to test in, with a test bank beside it that runs your previews. The Selkies desktop streams a real Firefox and a real Google Chrome to your browser, so headful clicks, pointer lock and screenshots all work. The test bank is a Docker engine of its own inside the container, so whatever you try out runs there and never on your server.&#xD;
+A permanent web desktop with Firefox, Chrome and a GPU to test in, and a test bank that runs previews at their own address and clears them out after 48 hours. The Selkies desktop streams a real Firefox and a real Google Chrome to your browser, so headful clicks, pointer lock and screenshots all work. The test bank is a Docker engine of its own inside the container, so whatever you try out runs there and never on your server.&#xD;
 &#xD;
 What you get:&#xD;
 • Firefox, Google Chrome and a terminal on the desktop, with git, curl, a C and C++ toolchain, Python 3, Node.js 24, Go and the system libraries Playwright needs.&#xD;
