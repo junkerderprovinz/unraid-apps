@@ -17,12 +17,6 @@ written in Rust, wrapping the <b>official</b> <code>rustfs/rustfs</code> image w
 settings it needs to run here at all.
 </p>
 
-<p align="center">
-<b>This is a pre-release.</b> RustFS has published a hundred releases and not one of them is
-stable: alphas, betas and release candidates only. Do not put data here that exists nowhere
-else.
-</p>
-
 <br>
 
 ## Table of Contents
@@ -150,8 +144,7 @@ looking at it.
 MinIO and want to keep your data folder and client settings as they are, take this one.
 
 **[Garage](https://github.com/junkerderprovinz/garage)** is also a plain object store, but
-it comes with a web admin panel in the same container and has a stable release behind it.
-If you want an object store today and do not need RustFS specifically, this is the one.
+it comes with a web admin panel in the same container.
 
 **[SeaweedFS](../seaweedfs/README.md)** is the other established one here, built for many
 small files and with a long track record.

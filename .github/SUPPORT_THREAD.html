@@ -160,6 +160,18 @@ for OpenCloud, Nextcloud or ownCloud.</p>
   <li><a href="https://github.com/junkerderprovinz/euro-office#readme">Repository &amp; README</a></li>
 </ul>
 
+<p><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/securo/icon.png" alt="" width="40" height="40"></p>
+<h2>Securo</h2>
+<p>A self-hosted personal finance manager with accounts, budgets, goals and reports, imports
+from OFX, QIF, CAMT and CSV and optional bank sync. Upstream runs it as six containers, and this
+image puts the backend, the web app, the worker and the scheduler into one.</p>
+<ul>
+  <li>Uses the PostgreSQL (with pgvector) and Redis you already run, or brings its own</li>
+  <li>Ready when the log says SECURO IS READY, then create your account in the web app</li>
+  <li>In Community Applications: <a href="https://ca.unraid.net/apps?q=securo">Securo</a></li>
+  <li><a href="https://github.com/junkerderprovinz/securo#readme">Repository &amp; README</a></li>
+</ul>
+
 <hr>
 
 <h3>Upstream-image templates</h3>
@@ -349,7 +361,6 @@ written. Redis 8 also brings JSON, time series and vector sets.</p>
 edition. The template runs it as 99:100 so it can write to an Unraid share, and makes the
 access and secret key required fields.</p>
 <ul>
-  <li>Pre-release: every RustFS version so far is an alpha, beta or release candidate, so keep a second copy of anything you store here</li>
   <li>Port 9000 is the S3 endpoint, 9001 the web console</li>
   <li>In Community Applications: <a href="https://ca.unraid.net/apps/rustfs-1szjfqp0ztfrjh">RustFS</a></li>
   <li>Image: <code>rustfs/rustfs:latest</code></li>

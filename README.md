@@ -420,7 +420,7 @@ The vector database for semantic and hybrid search, on the official image with a
 <img src=".github/readme-icons/rustfs.png" width="84" align="left" alt="RustFS">
 
 **[RustFS](rustfs/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/rustfs/compose.yaml)<br>
-An S3 object store in Rust, with the two fixes it needs to run on Unraid at all. Pre-release: every version so far is a release candidate.
+An S3 object store in Rust, with the two fixes it needs to run on Unraid at all.
 
 <br clear="all">
 
