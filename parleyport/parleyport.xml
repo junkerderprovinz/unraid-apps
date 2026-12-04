@@ -46,6 +46,26 @@ Plain mode listens on port 8760 for a reverse proxy in front, which must allow W
     Required="false"
     Mask="false"></Config>
   <Config
+    Name="Direct Links Port (plain, UDP)"
+    Target="8760"
+    Default="8760"
+    Mode="udp"
+    Description="Tells your devices their public address, so they can try to reach each other directly. Forward UDP on the port your instances dial, 443 for an https address, to this port. Without it, devices still reach each other through the relay."
+    Type="Port"
+    Display="always"
+    Required="false"
+    Mask="false">8760</Config>
+  <Config
+    Name="Direct Links Port (TLS, UDP)"
+    Target="443"
+    Default=""
+    Mode="udp"
+    Description="Only with a domain set below. The same as the plain UDP port: enter the host port your router forwards UDP 443 to, so devices can try to reach each other directly."
+    Type="Port"
+    Display="always"
+    Required="false"
+    Mask="false"></Config>
+  <Config
     Name="Domain"
     Target="PARLEYPORT_DOMAIN"
     Default=""
