@@ -19,6 +19,7 @@ Why this template exists: a personal GitHub account can attach a self-hosted run
 • Stopping the container removes every runner from GitHub again, so your repositories never fill up with offline leftovers.&#xD;
 • A repository the token cannot reach is reported in the log and tried again every five minutes. The others keep running.&#xD;
 • Map the Docker socket and your jobs can build images and start containers.&#xD;
+• Add the device /dev/kvm and Android emulators run with hardware acceleration, also with Run As Root set to false.&#xD;
 &#xD;
 You need a personal access token that may manage runners in every listed repository: a fine-grained token with Administration: Read and write on those repositories, or a classic token with the repo scope.&#xD;
 &#xD;
