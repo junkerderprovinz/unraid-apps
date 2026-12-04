@@ -46,6 +46,16 @@ Full documentation: https://junkerderprovinz.github.io/bombvault/</Overview>
     Required="false"
     Mask="false">3000</Config>
   <Config
+    Name="Direct Links Port (UDP)"
+    Target="3443"
+    Default="3443"
+    Mode="udp"
+    Description="Only when BombVault serves as your relay. Tells your apps their public address, so they can try to reach each other directly. Forward UDP on the port your apps dial, 443 for an https address, to this port. With HTTP_ONLY set to true, the relay listens on the HTTP port's number instead, so set the container port to 3000. Without it, apps still reach each other through the relay."
+    Type="Port"
+    Display="always"
+    Required="false"
+    Mask="false">3443</Config>
+  <Config
     Name="HTTP_ONLY"
     Target="HTTP_ONLY"
     Default="false|true"

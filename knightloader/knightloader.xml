@@ -34,6 +34,16 @@ Free, no ads, no account, and nothing about you leaves your server. Set a passwo
     Required="true"
     Mask="false">8749</Config>
   <Config
+    Name="Direct Links Port (UDP)"
+    Target="8749"
+    Default="8749"
+    Mode="udp"
+    Description="Only with Instance as relay switched on. Tells your instances their public address, so they can try to reach each other directly. Forward UDP on the port your instances dial, 443 for an https address, to this port. Without it, instances still reach each other through the relay."
+    Type="Port"
+    Display="always"
+    Required="false"
+    Mask="false">8749</Config>
+  <Config
     Name="Appdata"
     Target="/data"
     Default="/mnt/user/appdata/knightloader"
