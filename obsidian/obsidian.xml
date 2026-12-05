@@ -16,13 +16,14 @@ Obsidian, the note-taking app, on a Selkies web desktop. The full Obsidian deskt
 What you get:&#xD;
 • Obsidian from its official release, opening maximized in the browser tab with nothing else around it. Community plugins and themes work as on a desktop.&#xD;
 • Self-hosted LiveSync on board: name your CouchDB below and the first start sets it up in your vault, end-to-end encrypted with your passphrase. Without a CouchDB it stays off.&#xD;
+• ParleyPort on board and switched on in a new vault. Join a group with the twelve words from another device and the vault syncs with them, end-to-end encrypted, with no account and no server to run.&#xD;
 • The Local REST API with MCP on board, on ports 27123 (HTTP) and 27124 (HTTPS), so scripts and AI tools can reach your notes at http://[IP]:27123/mcp/. The API key can come from this template.&#xD;
 • A health check on the REST API. When it stops answering twice in a row, the container restarts Obsidian, not itself.&#xD;
-• Obsidian and both plugins update with the image only, never behind your back.&#xD;
+• Obsidian and its plugins update with the image only, never behind your back.&#xD;
 &#xD;
 Notes:&#xD;
 • Open the WebUI over HTTPS on port 3001 and accept the self-signed certificate once. Port 3000 (HTTP) is for a reverse proxy that handles TLS, the Selkies client refuses to start over plain HTTP.&#xD;
-• On the first start Obsidian asks whether you trust the vault's plugins. Click Trust author and enable plugins, or the REST API and LiveSync stay off.&#xD;
+• On the first start Obsidian asks whether you trust the vault's plugins. Click Trust author and enable plugins, or the REST API, ParleyPort and LiveSync stay off.&#xD;
 • An appdata folder from linuxserver/obsidian works as it is. A vault that already syncs keeps its own LiveSync settings.&#xD;
 • Leave WebUI Username and Password empty to run without a login on a trusted LAN. Set both to turn on the login, which you want whenever the container is reachable from outside.&#xD;
 &#xD;
