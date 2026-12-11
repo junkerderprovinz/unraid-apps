@@ -149,6 +149,10 @@ This is an independent packaging of Securo and is not affiliated with the Securo
           Description="false allows only OIDC sign-in. Securo refuses to start that way until OIDC is fully set up."
           Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
 
+  <Config Name="AI agents" Target="AGENTS_ENABLED" Default="false|true" Mode=""
+          Description="true turns on Securo's AI assistant. Add a provider afterwards under Agents in Securo, such as a local Ollama at http://192.168.x.x:11434 or an OpenAI key."
+          Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+
   <Config Name="Open Exchange Rates app ID" Target="OPENEXCHANGERATES_APP_ID" Default="" Mode=""
           Description="Optional key for exchange rates between your currencies, from openexchangerates.org."
           Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
