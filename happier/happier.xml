@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <Container version="2">
-  <Name>Happier</Name>
+  <Name>Happier Server</Name>
   <Repository>happierdev/relay-server:stable</Repository>
   <Registry>https://hub.docker.com/r/happierdev/relay-server</Registry>
   <Network>bridge</Network>
@@ -43,13 +43,13 @@
 
   <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list Happier under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
 
-  <Config Name="Dashboard Name" Target="homepage.name" Default="Happier" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Happier</Config>
+  <Config Name="Dashboard Name" Target="homepage.name" Default="Happier Server" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Happier Server</Config>
 
   <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png</Config>
 
   <Config Name="Dashboard Description" Target="homepage.description" Default="Relay for coding agents on your phone" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Relay for coding agents on your phone</Config>
 
-  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Happier" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Happier</Config>
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Happier Server" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Happier Server</Config>
 
   <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png</Config>
 

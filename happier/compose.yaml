@@ -23,9 +23,9 @@ services:
     labels:
       homepage.href: ""
       homepage.group: Tools
-      homepage.name: Happier
+      homepage.name: "Happier Server"
       homepage.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png"
       homepage.description: "Relay for coding agents on your phone"
-      glance.name: Happier
+      glance.name: "Happier Server"
       glance.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png"
       glance.description: "Relay for coding agents on your phone"

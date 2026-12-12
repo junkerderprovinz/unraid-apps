@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner.png" alt="Happier for Unraid" width="100%">
+  <img src="assets/banner.png" alt="Happier Server for Unraid" width="100%">
 </picture>
 
 <p align="center">
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-A plug-and-play Unraid Community Applications template for the <b>Happier</b> relay. Happier
+A plug-and-play Unraid Community Applications template for <b>Happier Server</b>, the relay of Happier. Happier
 lets you follow and steer coding agents such as Claude Code and Codex from your phone,
 end-to-end encrypted, and this relay keeps your devices in sync on your own server. It uses
 the <b>official</b> <code>happierdev/relay-server</code> image with its built-in SQLite
@@ -54,7 +54,7 @@ Maintained solo, in whatever spare time there is. Questions, bugs, ideas and fea
 
 ## 1. What is this?
 
-An **Unraid Community Applications template** for the relay of [Happier](https://happier.dev).
+An **Unraid Community Applications template** for Happier Server, the relay of [Happier](https://happier.dev).
 It deploys the official [`happierdev/relay-server`](https://hub.docker.com/r/happierdev/relay-server)
 image. Happier has three parts. The CLI and its background service, the daemon, run on the
 computers where your coding agents work, with your repositories and your own subscriptions.
@@ -84,7 +84,7 @@ app, so one container is all you need.
 
 ## 3. Quick Start on Unraid
 
-1. **Apps** tab, search **Happier** (by junkerderprovinz), **Install**.
+1. **Apps** tab, search **Happier Server** (by junkerderprovinz), **Install**.
 2. Give the relay an HTTPS address. In Nginx Proxy Manager, SWAG or another reverse proxy,
    forward a hostname such as `happier.example.lan` to the server's IP on port 3005 and switch
    on WebSocket support. With Tailscale, `tailscale serve` on the Unraid host does the same
