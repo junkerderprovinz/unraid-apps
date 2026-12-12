@@ -1,0 +1,31 @@
+# Built from the Unraid template in junkerderprovinz/unraid-apps by
+# .github/gen-compose.py. Change the template there, not this file.
+#
+# Folders are created next to this file on the first start. Point the ones
+# that hold your own files (downloads, storage and the like) at real folders
+# first, and fill in every value marked "required".
+
+services:
+  happier:
+    image: happierdev/relay-server:stable
+    container_name: happier
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - "3005:3005"
+    volumes:
+      - "./appdata:/data"
+    environment:
+      HAPPIER_PUBLIC_SERVER_URL: ""  # required
+      HAPPIER_WEBAPP_URL: ""  # required
+      AUTH_ANONYMOUS_SIGNUP_ENABLED: "true"
+      HAPPIER_INSTANCE_PING: "0"
+    labels:
+      homepage.href: ""
+      homepage.group: Tools
+      homepage.name: Happier
+      homepage.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png"
+      homepage.description: "Relay for coding agents on your phone"
+      glance.name: Happier
+      glance.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png"
+      glance.description: "Relay for coding agents on your phone"

@@ -58,6 +58,9 @@ const APPS = [
   { slug: "mariadb", name: { text: "MariaDB" }, claim: "The sea lion keeps your tables." },
   { slug: "redis", name: { text: "Redis" }, claim: "Fast in memory, safe on disk." },
   { slug: "paperclip", name: { text: "Paperclip" }, claim: "Your agents clock in, you keep the books." },
+  // A near-black tile would vanish on the dark ground, so tile and smile swap colours there.
+  { slug: "happier", name: { text: "Happier" }, markDark: { 'fill="url(#happier-body)"': 'fill="#e6edf3"', 'fill="#ffffff"': 'fill="#0d1117"' },
+    claim: "Your agents on the phone, the relay at home." },
 ];
 const ONLY = process.argv.slice(2);
 const RUN = ONLY.length ? APPS.filter((a) => ONLY.includes(a.slug)) : APPS;

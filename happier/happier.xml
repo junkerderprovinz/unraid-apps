@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Happier</Name>
+  <Repository>happierdev/relay-server:stable</Repository>
+  <Registry>https://hub.docker.com/r/happierdev/relay-server</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://happier.dev</Project>
+  <ReadMe>https://github.com/junkerderprovinz/unraid-apps/blob/main/happier/README.md</ReadMe>
+  <Overview>Happier lets you follow and steer coding agents such as Claude Code, Codex and OpenCode from your phone, the desktop app or a browser, while the agents keep running on your own computers. This template runs the relay, the small server that keeps those devices in sync, and it serves the Happier web app as well. Session content is encrypted on your devices before it leaves them, so the relay stores ciphertext it cannot read. This is the official happierdev/relay-server image on the stable tag, with its SQLite database in appdata and nothing else to set up, on port 3005.&#xD;&#xD;The web app and the phone apps need the relay at an HTTPS address. Put it behind your reverse proxy with WebSocket support, or behind Tailscale Serve, and enter that address as Public URL and Web App URL. Then create your account there, add your phone, and point every computer that runs agents at the relay with: happier setup --relay https://your-relay-address&#xD;&#xD;Anyone who can reach the relay can create an account on it. Keep it on your LAN or behind a VPN, and do not forward port 3005. The appdata folder holds the database and the master secret, so keep your backups of it private.&#xD;&#xD;Detailed README (HTTPS, connecting the phone and the CLI, security, backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/happier/README.md</Overview>
+  <Category>Productivity: Tools: AI:</Category>
+  <WebUI>http://[IP]:[PORT:3005]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/happier.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png</Icon>
+  <ExtraParams>--user 99:100 --memory=512m</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>If this template helps you, consider buying me a coffee.</DonateText>
+  <DonateLink>https://buymeacoffee.com/junkerderprovinz</DonateLink>
+  <Requires>An HTTPS address for the relay, from a reverse proxy with WebSocket support or from Tailscale Serve. Browsers only run the Happier web app over HTTPS, and the phone apps and the CLI connect to that address. Set Public URL and Web App URL to it before the first start.</Requires>
+
+  <Config Name="Relay Port" Target="3005" Default="3005" Mode="tcp" Description="The API, the realtime connection the apps and computers keep open, and the built-in web app. Point your reverse proxy here, with WebSocket support switched on." Type="Port" Display="always" Required="true" Mask="false">3005</Config>
+
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/happier" Mode="rw" Description="Everything the relay keeps: the SQLite database, uploaded files and, if Master Secret is empty, the generated secret in handy-master-secret.txt. The container runs as 99:100 (nobody:users), so this folder has to be writable for that user." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/happier</Config>
+
+  <Config Name="Public URL" Target="HAPPIER_PUBLIC_SERVER_URL" Default="" Mode="" Description="The HTTPS address your phone and your computers reach the relay at, for example https://happier.example.lan. The relay puts it into QR codes and pairing links. Without it, those links leave the address out and you type it in by hand on every device." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+
+  <Config Name="Web App URL" Target="HAPPIER_WEBAPP_URL" Default="" Mode="" Description="The address of the web app. The relay serves it itself, so this is usually the same as the Public URL. Left empty, the relay sends people to the hosted web app at cloud.happier.dev." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+
+  <Config Name="Master Secret" Target="HANDY_MASTER_SECRET" Default="" Mode="" Description="Optional. Signs the logins of your devices and encrypts the tokens the relay keeps for you. Left empty, the relay creates one on the first start and stores it in appdata. To set your own, generate it with: openssl rand -hex 32. Keep it: a new value logs out every device." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Anonymous Signup" Target="AUTH_ANONYMOUS_SIGNUP_ENABLED" Default="true|false" Mode="" Description="true lets anyone who reaches the relay create an account, which is also how you create your own. Once your account exists you can set it to false: existing accounts keep working and new ones are refused." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+
+  <Config Name="Trusted Proxy" Target="HAPPIER_SERVER_TRUST_PROXY" Default="" Mode="" Description="The IP address of your reverse proxy, for example 192.168.1.20. The relay then takes the client address from the forwarded headers, which its rate limits rely on. Leave it empty without a proxy." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Instance Heartbeat" Target="HAPPIER_INSTANCE_PING" Default="0" Mode="" Description="Unless this is 0, the relay sends the Happier developers one anonymous heartbeat a day with a random instance ID, the version, the database type and the operating system. Set it to 1 if you want to send it." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+
+  <Config Name="Dashboard Link" Target="homepage.href" Default="" Mode="" Description="The address you open Happier at in your browser, for example https://happier.example.lan. Dashboards that read container labels link to it." Type="Label" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list Happier under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="Happier" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Happier</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="Relay for coding agents on your phone" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Relay for coding agents on your phone</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Happier" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Happier</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="Relay for coding agents on your phone" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">Relay for coding agents on your phone</Config>
+
+</Container>

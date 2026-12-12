@@ -326,6 +326,13 @@ Self-hosted GitHub Actions runners for several repositories of a personal accoun
 
 <br clear="all">
 
+<img src=".github/readme-icons/happier.png" width="84" align="left" alt="Happier">
+
+**[Happier](happier/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/happier/compose.yaml)<br>
+Your own relay for Happier, which lets you follow and steer Claude Code, Codex and other coding agents from your phone, end-to-end encrypted.
+
+<br clear="all">
+
 <img src=".github/readme-icons/mariadb.png" width="84" align="left" alt="MariaDB">
 
 **[MariaDB](mariadb/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/mariadb/compose.yaml)<br>
