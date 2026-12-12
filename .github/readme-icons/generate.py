@@ -45,7 +45,7 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 
 TILE = {"krusader", "euro-office", "castleparcel", "featherdrop", "filebot", "opencloud", "stellarium", "seaweedfs",
         "cadcraft", "deckcraft", "designcraft", "effectcraft", "figcraft", "filmcraft", "gridcraft",
-        "lightcraft", "pdfcraft", "photocraft", "soundcraft", "vectorcraft", "wordcraft"}
+        "lightcraft", "pdfcraft", "photocraft", "soundcraft", "vectorcraft", "wordcraft", "paperclip"}
 FILL = {"standardnotes-server", "standardnotes-webui", "excalidraw", "trialyard"}
 APP = {"arrowloop", "bombvault", "bombvaultwidget", "cannoncommander", "firesquire", "knightloader", "parleyport", "shiplog", "towertorch", "trickwork"}
 KEEP = {"matrix", "n8n", "obsidian", "github-runner", "openhands", "jdownloader", "prusaslicer", "couchdb", "garage", "claper", "handbrake", "versitygw", "juicefs", "rustfs", "seafile", "silo", "securo", "rustdesk", "pocket-id", "qdrant", "postgresql", "weaviate", "milvus", "chroma", "mariadb", "redis"}

@@ -1,0 +1,34 @@
+# Built from the Unraid template in junkerderprovinz/unraid-apps by
+# .github/gen-compose.py. Change the template there, not this file.
+#
+# Folders are created next to this file on the first start. Point the ones
+# that hold your own files (downloads, storage and the like) at real folders
+# first, and fill in every value marked "required".
+
+services:
+  paperclip:
+    image: ghcr.io/paperclipai/paperclip:latest
+    container_name: paperclip
+    restart: unless-stopped
+    stop_grace_period: 90s
+    pids_limit: 2048
+    ports:
+      - "3100:3100"
+    volumes:
+      - "./appdata:/paperclip"
+    environment:
+      PAPERCLIP_PUBLIC_URL: ""  # required
+      BETTER_AUTH_SECRET: ""  # required
+      PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: ""  # required
+      PAPERCLIP_DEPLOYMENT_EXPOSURE: private
+      PAPERCLIP_DEPLOYMENT_MODE: authenticated
+      PAPERCLIP_TELEMETRY_DISABLED: "1"
+    labels:
+      homepage.href: ""
+      homepage.group: Tools
+      homepage.name: Paperclip
+      homepage.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png"
+      homepage.description: "Tickets, budgets and an org chart for AI agents"
+      glance.name: Paperclip
+      glance.icon: "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png"
+      glance.description: "Tickets, budgets and an org chart for AI agents"

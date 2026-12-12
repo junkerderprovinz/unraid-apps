@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Paperclip</Name>
+  <Repository>ghcr.io/paperclipai/paperclip:latest</Repository>
+  <Registry>https://github.com/paperclipai/paperclip/pkgs/container/paperclip</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://forums.unraid.net/topic/198811-support-junkerderprovinz-unraid-apps/</Support>
+  <Project>https://paperclip.ing</Project>
+  <ReadMe>https://github.com/junkerderprovinz/unraid-apps/blob/main/paperclip/README.md</ReadMe>
+  <Overview>Paperclip runs a team of AI agents like a small company. Each agent has a role, a manager and a monthly budget. Work arrives as tickets, every run lands in an activity log, and the dashboard shows what each agent is doing and what it has cost so far. Claude Code, Codex, OpenCode and Gemini CLI come preinstalled in the image, so an agent can use your subscription or an API key without any further setup. This is the official ghcr.io/paperclipai/paperclip image with its built-in database, on port 3100.&#xD;&#xD;Before the first start, set the Public URL to the address you open Paperclip at, for example http://192.168.1.10:3100. Paperclip refuses every other hostname. Then open the WebUI straight away, create your account and click Claim this instance: the first account to do that becomes the admin.&#xD;&#xD;Agents work with real rights. They run shell commands, change code in their workspaces and use the subscriptions, keys and repository access you give them. Keep the instance on your LAN (Exposure private), set a budget for every agent, and only hand over access a task needs. Everything Paperclip keeps, the database, the agent workspaces and the key that encrypts stored secrets, lives in /paperclip in appdata.&#xD;&#xD;Detailed README (first start, connecting Claude or Codex, budgets, backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/paperclip/README.md</Overview>
+  <Category>Productivity: Tools: AI:</Category>
+  <WebUI>http://[IP]:[PORT:3100]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/paperclip.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png</Icon>
+  <ExtraParams>--memory=4g --pids-limit=2048 --stop-timeout=90</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText>If this template helps you, consider buying me a coffee.</DonateText>
+  <DonateLink>https://buymeacoffee.com/junkerderprovinz</DonateLink>
+  <Requires>Set the Public URL to the address you open Paperclip at, and generate both secrets in the Unraid terminal, each with its own run of: openssl rand -hex 32. After the first start, open the WebUI and claim the instance right away. The image is large (about 17 GB unpacked), so the first pull takes a while.</Requires>
+
+  <Config Name="WebUI Port" Target="3100" Default="3100" Mode="tcp" Description="The web interface and the API. If you change the host port, change the Public URL to match." Type="Port" Display="always" Required="true" Mask="false">3100</Config>
+
+  <Config Name="Data" Target="/paperclip" Default="/mnt/user/appdata/paperclip" Mode="rw" Description="Everything Paperclip keeps: the built-in database and its hourly backups, the agent workspaces with their git checkouts, uploads, and the master key for stored secrets. A cache pool or SSD is noticeably faster than the array. The container makes this folder owned by UID 1000 on every start." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/paperclip</Config>
+
+  <Config Name="Public URL" Target="PAPERCLIP_PUBLIC_URL" Default="" Mode="" Description="The address you open Paperclip at, with the port, for example http://192.168.1.10:3100 or https://paperclip.example.lan behind a reverse proxy. Paperclip answers every other hostname with 403. Add further names under Allowed Hostnames." Type="Variable" Display="always" Required="true" Mask="false"></Config>
+
+  <Config Name="Auth Secret" Target="BETTER_AUTH_SECRET" Default="" Mode="" Description="Signs the login sessions. Generate it once with: openssl rand -hex 32. Keep it: a new value logs everybody out." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+
+  <Config Name="Tool Action Signing Secret" Target="PAPERCLIP_TOOL_ACTION_SIGNING_SECRET" Default="" Mode="" Description="Signs the tool actions you approve, separately from the sessions. Generate its own value with: openssl rand -hex 32. Change it only when no approval is waiting, or pending approvals stop matching." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+
+  <Config Name="Exposure" Target="PAPERCLIP_DEPLOYMENT_EXPOSURE" Default="private|public" Mode="" Description="private keeps Paperclip on your LAN and lets the first signed-in account claim the instance in the browser. public is for an instance reachable from the internet, behind HTTPS, and needs the command-line invite from the README to set up the admin. Stay on private unless you know you need public." Type="Variable" Display="always" Required="true" Mask="false">private</Config>
+
+  <Config Name="Anthropic API Key" Target="ANTHROPIC_API_KEY" Default="" Mode="" Description="Optional. An API key for Claude agents. You can also connect a Claude subscription or add keys later in the web interface (Apps, Connections). Set a spending limit on the key itself as well." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="OpenAI API Key" Target="OPENAI_API_KEY" Default="" Mode="" Description="Optional. An API key for Codex agents. A ChatGPT subscription can be connected in the web interface instead." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+
+  <Config Name="Allowed Hostnames" Target="PAPERCLIP_ALLOWED_HOSTNAMES" Default="" Mode="" Description="Further hostnames Paperclip accepts besides the one in the Public URL, comma-separated, for example a Tailscale name or the server's local DNS name. Hostnames only, without http:// or a port." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Deployment Mode" Target="PAPERCLIP_DEPLOYMENT_MODE" Default="authenticated" Mode="" Description="Leave it on authenticated, which asks everybody to sign in. The other mode, local_trusted, skips the login and only listens inside the container, so the WebUI would not open at all." Type="Variable" Display="advanced" Required="true" Mask="false">authenticated</Config>
+
+  <Config Name="Disable Telemetry" Target="PAPERCLIP_TELEMETRY_DISABLED" Default="1" Mode="" Description="Paperclip sends anonymous usage statistics to its developers unless this is 1. Set it to 0 if you want to send them." Type="Variable" Display="advanced" Required="false" Mask="false">1</Config>
+
+  <Config Name="Dashboard Link" Target="homepage.href" Default="" Mode="" Description="The address you open Paperclip at in your browser, for example http://192.168.1.10:3100. Dashboards that read container labels link to it." Type="Label" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list Paperclip under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
+
+  <Config Name="Dashboard Name" Target="homepage.name" Default="Paperclip" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">Paperclip</Config>
+
+  <Config Name="Dashboard Icon" Target="homepage.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png" Mode="" Description="The logo dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png</Config>
+
+  <Config Name="Dashboard Description" Target="homepage.description" Default="Tickets, budgets and an org chart for AI agents" Mode="" Description="The short line dashboards that read container labels show under the name." Type="Label" Display="advanced" Required="false" Mask="false">Tickets, budgets and an org chart for AI agents</Config>
+
+  <Config Name="Alt Dashboard Name" Target="glance.name" Default="Paperclip" Mode="" Description="The same name under the glance.* keys, which other dashboards read." Type="Label" Display="advanced" Required="false" Mask="false">Paperclip</Config>
+
+  <Config Name="Alt Dashboard Icon" Target="glance.icon" Default="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png" Mode="" Description="The same logo under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png</Config>
+
+  <Config Name="Alt Dashboard Description" Target="glance.description" Default="Tickets, budgets and an org chart for AI agents" Mode="" Description="The same short line under the glance.* keys." Type="Label" Display="advanced" Required="false" Mask="false">Tickets, budgets and an org chart for AI agents</Config>
+
+</Container>

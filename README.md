@@ -354,6 +354,13 @@ Open-source AI software-development agent, pre-wired for a local Ollama model, s
 
 <br clear="all">
 
+<img src=".github/readme-icons/paperclip.png" width="84" align="left" alt="Paperclip">
+
+**[Paperclip](paperclip/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/paperclip/compose.yaml)<br>
+Runs AI agents such as Claude Code and Codex like a small company, with tickets, budgets, an org chart and a log of every run.
+
+<br clear="all">
+
 <img src=".github/readme-icons/pocket-id.png" width="84" align="left" alt="Pocket ID">
 
 **[Pocket ID](pocket-id/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/pocket-id/compose.yaml)<br>

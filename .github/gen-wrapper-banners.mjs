@@ -57,6 +57,7 @@ const APPS = [
   { slug: "chroma", name: { text: "Chroma" }, claim: "Embeddings in, answers out." },
   { slug: "mariadb", name: { text: "MariaDB" }, claim: "The sea lion keeps your tables." },
   { slug: "redis", name: { text: "Redis" }, claim: "Fast in memory, safe on disk." },
+  { slug: "paperclip", name: { text: "Paperclip" }, claim: "Your agents clock in, you keep the books." },
 ];
 const ONLY = process.argv.slice(2);
 const RUN = ONLY.length ? APPS.filter((a) => ONLY.includes(a.slug)) : APPS;
