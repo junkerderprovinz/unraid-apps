@@ -14,7 +14,7 @@
   <Category>Productivity: Tools: AI:</Category>
   <WebUI>http://[IP]:[PORT:3005]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/happier.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png?v=2</Icon>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png?v=3</Icon>
   <ExtraParams>--user 99:100 --memory=512m</ExtraParams>
   <PostArgs/>
   <CPUset/>

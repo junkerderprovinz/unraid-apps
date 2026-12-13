@@ -14,7 +14,7 @@
   <Category>Security: Network:Other Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:1411]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/pocket-id/pocket-id.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/pocket-id/icon.png?v=2</Icon>
+  <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/pocket-id/icon.png?v=3</Icon>
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
