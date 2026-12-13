@@ -56,8 +56,9 @@ Where the big identity suites want a database, a cache and an afternoon, this is
 with SQLite and around 20 MB of memory. It is BSD-2-Clause, written in Go and Svelte by
 [Elias Schneider](https://github.com/stonith404) and contributors.
 
-The template pins the image to `v2`, so updates follow every 2.x release but a future 3.0 does
-not arrive overnight. When it ships, read its release notes and change the tag yourself.
+The template follows `latest`, so the Docker tab offers every new release. Before a new major
+version, read its release notes and back up the **Data** folder: a major upgrade rewrites the
+database, and the backup is the only way back. Section 7 has the steps for moving from 2.x.
 
 ## 2. Quick Start on Unraid
 
@@ -71,7 +72,8 @@ not arrive overnight. When it ships, read its release notes and change the tag y
    ```
 
    Keep a copy in your password manager. Section 6 explains why.
-4. Leave **Data** on `/mnt/user/appdata/pocket-id` and the user on 99:100.
+4. Leave **Data** and **Cache** on their defaults. The container runs as nobody:users (99:100),
+   set under **Extra Parameters** as `--user 99:100`.
 5. Start it, set up the reverse proxy (next section), then open `https://id.example.com/setup`.
    You create the first account there, which becomes the admin, and add its passkey right after.
 
@@ -114,7 +116,7 @@ through Cloudflare. Otherwise anyone on your network could send those headers th
 
 ## 4. Connecting an app
 
-In Pocket ID, open **OIDC Clients**, add one per app and enter the app's callback URL. The app's
+In Pocket ID, open **Clients**, add one per app and enter the app's callback URL. The app's
 documentation names it; it usually ends in something like `/auth/callback` or
 `/oauth2/callback`. Pocket ID then shows a client ID and a client secret.
 
@@ -128,20 +130,22 @@ In the app, choose OpenID Connect (sometimes listed as OAuth or SSO) and give it
 | Scopes | `openid profile email`, plus `groups` if the app maps roles from groups |
 
 New clients are restricted to the user groups you allow on them, so add the right group to the
-client or nobody gets in.
+client or nobody gets in. Callback URLs need HTTPS unless they point to localhost. For an app on
+your own network that only speaks plain HTTP, set **Allow HTTP Callback URLs** to `true`.
 
 ## 5. Configuration
 
 | Setting | Default | What it does |
 |---|---|---|
 | **WebUI** | `1411` | Web interface and OIDC endpoints. The reverse proxy points here. |
-| **Data** | `/mnt/user/appdata/pocket-id` | SQLite database, uploaded logos, GeoLite database. |
+| **Data** | `/mnt/user/appdata/pocket-id` | SQLite database and uploaded logos. |
+| **Cache** | `/mnt/user/appdata/pocket-id-cache` | GeoLite database and default profile pictures. It needs no backup. |
 | **App URL** | `https://id.example.com` | Public address with `https://`, no path. Required. |
 | **Encryption Key** | - | Encrypts the signing keys and secrets in the database. Required, masked. |
 | **Trust Proxy** | `false` | `true` or the proxy addresses, so the real visitor address is logged. |
 | **Database Connection String** | empty | Empty means SQLite. `postgres://USER:PASSWORD@HOST:5432/DBNAME` for PostgreSQL. |
 | **MaxMind License Key** | empty | A free GeoLite2 key adds city and country to the audit log. |
-| **PUID / PGID** | `99` / `100` | The user the app runs as, nobody:users on Unraid. |
+| **Allow HTTP Callback URLs** | `false` | `true` accepts plain `http://` callback URLs from apps without HTTPS. |
 | **Cloudflare Location Headers** | `false` | Location from Cloudflare's headers instead of GeoLite. |
 | **Audit Log Retention Days** | `90` | How long sign-in events are kept. |
 | **Disable UI Configuration** | `false` | `true` makes the settings page read-only and takes settings from environment variables. |
@@ -152,7 +156,8 @@ client or nobody gets in.
 Email for sign-up invitations and login codes (SMTP), the look of the login page, LDAP sync and
 the rest live in Pocket ID's own settings page, not in the template. The upstream
 [documentation](https://pocket-id.org/docs/configuration/environment-variables) lists every
-variable if you want to set one by hand under **Add another Path, Port, Variable**.
+variable if you want to set one by hand under **Add another Path, Port, Variable**. A setting
+given that way wins over the web interface and is locked there.
 
 ## 6. Backups and the encryption key
 
@@ -188,11 +193,40 @@ docker exec Pocket-ID /app/pocket-id one-time-access-token <username or email>
 without a clean stop, and the previous run still holds its lock for about a minute. Wait a moment
 and start it again. A normal stop, restart or update through the Docker tab never runs into this.
 
-**"addgroup: gid '100' in use" at the top of the log** is harmless. The image tries to create its
-own group, finds Unraid's `users` group already on 100 and runs with that one.
+**"isn't writable by user 99:100" in the log.** The **Data** or **Cache** folder belongs to
+someone else. Give both to nobody:users in the Unraid terminal and start the container again:
+
+```sh
+chown -R 99:100 /mnt/user/appdata/pocket-id /mnt/user/appdata/pocket-id-cache
+```
+
+**The Console entry in the Docker menu does not open.** The image has no shell. Run Pocket ID's
+own commands with `docker exec Pocket-ID /app/pocket-id <command>`, as in the examples above.
 
 **The passkey prompt fails or never appears.** Check that the browser's address bar shows exactly
 the domain in **App URL**, over HTTPS. A different subdomain, the bare IP or plain HTTP all fail.
+
+### Coming from 2.x
+
+Pocket ID 3.0 upgrades the database on its first start and cannot go back to 2.x, so take a
+copy first. The installed template keeps its old settings, so a few of them change by hand:
+
+1. Stop the container and copy the data folder:
+
+   ```sh
+   cp -a /mnt/user/appdata/pocket-id /mnt/user/appdata/pocket-id-v2-backup
+   ```
+
+2. Edit the container: set **Repository** to `pocketid/pocket-id:latest`, put `--user 99:100`
+   into **Extra Parameters**, add a path `/app/cache` on `/mnt/user/appdata/pocket-id-cache` and
+   remove the **PUID** and **PGID** variables.
+3. Apply. On the first start Pocket ID downloads its upgrade tool from GitHub, so it needs
+   internet access, and every page answers "Pocket ID is starting" until the log shows
+   "Upgraded to Pocket ID v3".
+
+The [upgrade guide](https://pocket-id.org/docs/setup/upgrade-to-v3) covers the rest, such as
+renamed email variables and custom claims. To go back, stop the container, put the copy in place
+of the data folder and start the `v2` image.
 
 ## 8. How AI is used here
 
@@ -212,7 +246,7 @@ In Container Station, open **Applications** and click **Create**. Paste [compose
 
 In the Docker app of UGOS Pro, open **Project** and click **Create**. Pick a folder for Pocket ID and paste [compose.yaml](compose.yaml).
 
-On its first start the container takes over the folders under `volumes`. Set `PUID` and `PGID` to your own user's IDs so the files stay yours and you can still open them over the network. `id` over SSH shows them, and the first user on a Synology is usually 1026 in group 100.
+The compose file runs Pocket ID as root, so it can write to the folders Docker creates for it. To run it as your own user instead, create both folders, give them to that user and set `user:` to its IDs. `id` over SSH shows them, and the first user on a Synology is usually 1026 in group 100.
 
 <br>
 

@@ -38,7 +38,7 @@ APP_VALUES = {
 
 # Docker creates missing folders as root, and these images run as a user of
 # their own that cannot write there.
-USERS = {"rustfs": "0:0", "milvus": "0:0", "happier": "0:0"}
+USERS = {"rustfs": "0:0", "milvus": "0:0", "happier": "0:0", "pocket-id": "0:0"}
 
 # A renamed app keeps the appdata folder of its old name, so existing installs
 # keep their data.
