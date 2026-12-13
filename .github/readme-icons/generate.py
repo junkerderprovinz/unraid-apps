@@ -5,7 +5,7 @@ Shown only in the root README cards (not the Community Applications icons at
 ``<app>/icon.png``). The tiles exist so the README list looks uniform; the CA
 icon is the opposite: the bare logo on transparent, with no background baked
 in. The exceptions are a logo that is a full-bleed brand tile upstream, and the
-CA icons kept on a white tile by name: matrix, versitygw and pocket-id because those marks
+CA icons kept on a white tile by name: matrix and versitygw because those marks
 are near-black and would vanish on Unraid's dark UI, plus prusaslicer and n8n.
 No light corners: each logo either keeps its own brand tile (full-bleed colour)
 or sits transparent, filling the icon, with transparent rounded corners.
@@ -45,10 +45,10 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 
 TILE = {"krusader", "euro-office", "castleparcel", "featherdrop", "filebot", "opencloud", "stellarium", "seaweedfs",
         "cadcraft", "deckcraft", "designcraft", "effectcraft", "figcraft", "filmcraft", "gridcraft",
-        "lightcraft", "pdfcraft", "photocraft", "soundcraft", "vectorcraft", "wordcraft", "paperclip", "happier"}
+        "lightcraft", "pdfcraft", "photocraft", "soundcraft", "vectorcraft", "wordcraft", "paperclip", "happier", "pocket-id"}
 FILL = {"standardnotes-server", "standardnotes-webui", "excalidraw", "trialyard"}
 APP = {"arrowloop", "bombvault", "bombvaultwidget", "cannoncommander", "firesquire", "knightloader", "parleyport", "shiplog", "towertorch", "trickwork"}
-KEEP = {"matrix", "n8n", "obsidian", "github-runner", "openhands", "jdownloader", "prusaslicer", "couchdb", "garage", "claper", "handbrake", "versitygw", "juicefs", "rustfs", "seafile", "silo", "securo", "rustdesk", "pocket-id", "qdrant", "postgresql", "weaviate", "milvus", "chroma", "mariadb", "redis"}
+KEEP = {"matrix", "n8n", "obsidian", "github-runner", "openhands", "jdownloader", "prusaslicer", "couchdb", "garage", "claper", "handbrake", "versitygw", "juicefs", "rustfs", "seafile", "silo", "securo", "rustdesk", "qdrant", "postgresql", "weaviate", "milvus", "chroma", "mariadb", "redis"}
 ALL = sorted(TILE | FILL | KEEP | APP)
 
 OC_PETROL = (32, 67, 79, 255)     # #20434F
