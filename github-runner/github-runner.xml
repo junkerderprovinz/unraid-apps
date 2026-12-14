@@ -67,6 +67,10 @@ Built on myoung34/github-runner. Not affiliated with GitHub.&#xD;
 
   <Config Name="Retry Seconds" Target="RETRY_SECONDS" Default="300" Mode="" Description="How long to wait before trying again a repository that could not be registered." Type="Variable" Display="advanced" Required="false" Mask="false">300</Config>
 
+  <Config Name="Fallback Repositories" Target="FALLBACK_REPOS" Default="" Mode="" Description="Public repositories whose Linux jobs come here while all of GitHub's hosted runners are busy, written like Repositories. Empty turns the fallback off. The token needs Variables: Read and write and Actions: Read on them." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+
+  <Config Name="Fallback Label" Target="FALLBACK_LABEL" Default="fallback" Mode="" Description="Label of the fallback runner. While the fallback is on, the Actions variable CI_RUNNER in those repositories holds this label, so a workflow that reads it in runs-on sends its jobs here." Type="Variable" Display="advanced" Required="false" Mask="false">fallback</Config>
+
   <Config Name="Dashboard Group" Target="homepage.group" Default="Tools" Mode="" Description="The section dashboards that read container labels list GitHub-Runner under." Type="Label" Display="advanced" Required="false" Mask="false">Tools</Config>
 
   <Config Name="Dashboard Name" Target="homepage.name" Default="GitHub-Runner" Mode="" Description="The name dashboards that read container labels show." Type="Label" Display="advanced" Required="false" Mask="false">GitHub-Runner</Config>
