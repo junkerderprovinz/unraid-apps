@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Containers>
   <Plugin>True</Plugin>
-  <PluginURL>https://raw.githubusercontent.com/junkerderprovinz/shiplog/main/plugin/shiplog.plg</PluginURL>
+  <PluginURL>https://raw.githubusercontent.com/junkerderprovinz/shiplog/main/plugin/unraid/shiplog.plg</PluginURL>
   <PluginAuthor>Junker der Provinz</PluginAuthor>
   <Beta>False</Beta>
   <Category>Productivity: Tools:</Category>
