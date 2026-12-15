@@ -20,6 +20,7 @@ services:
       HAPPIER_WEBAPP_URL: ""  # required
       AUTH_ANONYMOUS_SIGNUP_ENABLED: "true"
       HAPPIER_INSTANCE_PING: "0"
+      METRICS_ENABLED: "false"
     labels:
       homepage.href: ""
       homepage.group: Tools

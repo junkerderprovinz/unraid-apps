@@ -38,6 +38,7 @@
   <Config Name="Trusted Proxy" Target="HAPPIER_SERVER_TRUST_PROXY" Default="" Mode="" Description="The IP address of your reverse proxy, for example 192.168.1.20. The relay then takes the client address from the forwarded headers, which its rate limits rely on. Leave it empty without a proxy." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
 
   <Config Name="Instance Heartbeat" Target="HAPPIER_INSTANCE_PING" Default="0" Mode="" Description="Unless this is 0, the relay sends the Happier developers one anonymous heartbeat a day with a random instance ID, the version, the database type and the operating system. Set it to 1 if you want to send it." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Metrics" Target="METRICS_ENABLED" Default="false|true" Mode="" Description="true starts a Prometheus metrics server on port 9090 inside the container. It has no login, so leave it false unless you scrape it and keep that port on your own network." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
 
   <Config Name="Dashboard Link" Target="homepage.href" Default="" Mode="" Description="The address you open Happier at in your browser, for example https://happier.example.lan. Dashboards that read container labels link to it." Type="Label" Display="always" Required="false" Mask="false"></Config>
 

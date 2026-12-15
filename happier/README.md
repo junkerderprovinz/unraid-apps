@@ -197,6 +197,7 @@ Every field is shown in the template. Fields you rarely touch are under **Show m
 | Anonymous Signup | `AUTH_ANONYMOUS_SIGNUP_ENABLED` | `true` | advanced, `false` once your account exists |
 | Trusted Proxy | `HAPPIER_SERVER_TRUST_PROXY` | - | advanced, your reverse proxy's IP |
 | Instance Heartbeat | `HAPPIER_INSTANCE_PING` | `0` | advanced, `1` sends the anonymous heartbeat |
+| Metrics | `METRICS_ENABLED` | `false` | advanced, `true` starts an unprotected metrics server on port 9090 |
 
 Further settings, such as GitHub or OIDC sign-in, retention and rate limits, are in Happier's
 [environment variable reference](https://docs.happier.dev/self-hosting/env). Add them with
