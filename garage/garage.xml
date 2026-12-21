@@ -60,6 +60,8 @@ IMPORTANT: map BOTH the Data and Config volumes. Config holds the generated gara
 
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the processes run as. Default 100 = 'users' on Unraid." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
 
+  <Config Name="Skip Data Chown" Target="SKIP_DATA_CHOWN" Default="false|true" Mode="" Description="Leave it at false and the files under /data are handed to PUID:PGID only on the first start or after PUID or PGID changed. Set it to true to keep the ownership you gave /data. Only its top folders are then handed over." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+
   <Config Name="Dashboard Link" Target="homepage.href" Default="" Mode="" Description="The address you open Garage at in your browser, for example http://192.168.1.10:3909. Dashboards that read container labels link to it." Type="Label" Display="always" Required="false" Mask="false"></Config>
 
   <Config Name="Dashboard Group" Target="homepage.group" Default="Backup" Mode="" Description="The section dashboards that read container labels list Garage under." Type="Label" Display="advanced" Required="false" Mask="false">Backup</Config>
