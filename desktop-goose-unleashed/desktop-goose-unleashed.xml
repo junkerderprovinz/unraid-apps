@@ -10,11 +10,11 @@
   <Support>https://github.com/junkerderprovinz/desktop-goose-unleashed/issues</Support>
   <Project>https://github.com/junkerderprovinz/desktop-goose-unleashed</Project>
   <ReadMe>https://github.com/junkerderprovinz/desktop-goose-unleashed/blob/main/README.md</ReadMe>
-  <Overview>You know Desktop Goose? This one is smarter. And much, much naughtier. Lady Honk struts across your browser, drags in memes, lays eggs and steals your mouse pointer. Click her, type what you need done, and she hands it to the AI agent on your server. When it wants to change a file or run a command, she holds it up and waits for your yes. A few agents can't ask, and she tells you which ones before you connect them. If geese aren't your thing, Sir Booh haunts the place instead. This is an unofficial project and has no connection to Desktop Goose by samperson.
+  <Overview>You know Desktop Goose? This one is smarter. And much, much naughtier. Lady Honk is your AI assistant. She struts across your browser, drags in memes, lays eggs and steals your mouse pointer. Click her, type what you need done, and she takes care of it. Before she changes a file or runs a command, she waits for your yes. A few brains can't ask, and she tells you which ones before you connect them. If geese aren't your thing, Sir Booh haunts the place instead. This is an unofficial project and has no connection to Desktop Goose by samperson.
 
-She brings no agent along. You connect the one you want. A cloud model or a local one such as Ollama only needs its key or address in her settings under Brain. An agent that runs in a terminal has to be in the container too. Open a shell there from the Unraid terminal with docker exec -it -u 99:100 desktop-goose-unleashed bash, install the agent with npm, sign in to it once and pick it under Brain. It lives in appdata and survives updates.
+You pick her brain. A cloud model or a local one such as Ollama only needs its key or address in her settings under Brain. Claude Code, Codex and the others that run in a terminal have to be in the container too. Open a shell there from the Unraid terminal with docker exec -it -u 99:100 desktop-goose-unleashed bash, install the one you want with npm, sign in to it once and pick it under Brain. It lives in appdata and survives updates.
 
-Whoever knows the password can give the agent tasks and approve them, so pick a good one and put HTTPS in front before you open her to the outside. In the container she only reaches what you map into it.
+Whoever knows the password can give her tasks and approve them, so pick a good one and put HTTPS in front before you open her to the outside. In the container she only reaches what you map into it.
 
 She can sit on top of your own dashboard too. Enter its address under Other pages and add one line of HTML to it. The project page has the line.</Overview>
   <Category>AI: Tools:Utilities</Category>
@@ -40,7 +40,7 @@ She can sit on top of your own dashboard too. Enter its address under Other page
     Target="/config"
     Default="/mnt/user/appdata/desktop-goose-unleashed"
     Mode="rw"
-    Description="Holds the agents, their sign-in, the keys from the settings and goose-work, the folder an agent leaves its files in."
+    Description="Holds the brains you install, their sign-in, the keys from the settings and goose-work, the folder she leaves her files in."
     Type="Path"
     Display="always"
     Required="true"
@@ -80,7 +80,7 @@ She can sit on top of your own dashboard too. Enter its address under Other page
     Target="/var/run/docker.sock"
     Default=""
     Mode="rw"
-    Description="Enter /var/run/docker.sock to let the agent manage this server's containers. The socket gives full control over the server, so leave it empty unless you want that."
+    Description="Enter /var/run/docker.sock to let her manage this server's containers. The socket gives full control over the server, so leave it empty unless you want that."
     Type="Path"
     Display="advanced"
     Required="false"
@@ -90,7 +90,7 @@ She can sit on top of your own dashboard too. Enter its address under Other page
     Target="PUID"
     Default="99"
     Mode=""
-    Description="The user Lady Honk and her agent run as. 99 is Unraid's nobody, which every share expects."
+    Description="The user Lady Honk runs as. 99 is Unraid's nobody, which every share expects."
     Type="Variable"
     Display="advanced"
     Required="true"
@@ -120,7 +120,7 @@ She can sit on top of your own dashboard too. Enter its address under Other page
     Target="TZ"
     Default="Europe/Berlin"
     Mode=""
-    Description="Used for dates in the log and for the time the agent sees."
+    Description="Used for dates in the log and for the time she goes by."
     Type="Variable"
     Display="always"
     Required="false"
@@ -168,13 +168,13 @@ She can sit on top of your own dashboard too. Enter its address under Other page
   <Config
     Name="Dashboard Description"
     Target="homepage.description"
-    Default="A naughty goose that gets your tasks done"
+    Default="A naughty goose that is your AI assistant"
     Mode=""
     Description="The short line dashboards that read container labels show under the name."
     Type="Label"
     Display="advanced"
     Required="false"
-    Mask="false">A naughty goose that gets your tasks done</Config>
+    Mask="false">A naughty goose that is your AI assistant</Config>
   <Config
     Name="Alt Dashboard Name"
     Target="glance.name"
@@ -198,11 +198,11 @@ She can sit on top of your own dashboard too. Enter its address under Other page
   <Config
     Name="Alt Dashboard Description"
     Target="glance.description"
-    Default="A naughty goose that gets your tasks done"
+    Default="A naughty goose that is your AI assistant"
     Mode=""
     Description="The same short line under the glance.* keys."
     Type="Label"
     Display="advanced"
     Required="false"
-    Mask="false">A naughty goose that gets your tasks done</Config>
+    Mask="false">A naughty goose that is your AI assistant</Config>
 </Container>
