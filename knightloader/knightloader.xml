@@ -48,7 +48,7 @@ Free, no ads, no account, and nothing about you leaves your server. Set a passwo
     Target="/data"
     Default="/mnt/user/appdata/knightloader"
     Mode="rw"
-    Description="The database, the settings, the encrypted accounts and the list of instances."
+    Description="The database, the settings, the accounts and the list of instances. With a password set under Settings, Security, all of it is encrypted, and this server opens it by itself after a restart. On another server KnightLoader asks once for the password or a recovery code."
     Type="Path"
     Display="always"
     Required="true"
@@ -73,16 +73,6 @@ Free, no ads, no account, and nothing about you leaves your server. Set a passwo
     Display="always"
     Required="false"
     Mask="false">/mnt/user</Config>
-  <Config
-    Name="App key"
-    Target="KL_APP_KEY"
-    Default=""
-    Mode=""
-    Description="64 hexadecimal characters. Open a terminal, run openssl rand -hex 32 and paste the result here. The password hash, the stored accounts and tokens and the backups you download are then sealed with it, so a copy of the appdata folder opens nothing. Keep it with your other passwords: KnightLoader does not start on sealed data with a different key or with none."
-    Type="Variable"
-    Display="always"
-    Required="false"
-    Mask="true"></Config>
   <Config
     Name="Watched folder"
     Target="/watch"
