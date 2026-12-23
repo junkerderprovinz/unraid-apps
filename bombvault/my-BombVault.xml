@@ -66,21 +66,11 @@ Full documentation: https://junkerderprovinz.github.io/bombvault/</Overview>
     Required="false"
     Mask="false">false</Config>
   <Config
-    Name="APP_KEY"
-    Target="APP_KEY"
-    Default=""
-    Mode=""
-    Description="REQUIRED. 64 lowercase hex chars: openssl rand -hex 32. Master key for secrets and the derived restic password; losing it makes encrypted backups unrecoverable."
-    Type="Variable"
-    Display="always"
-    Required="true"
-    Mask="true"></Config>
-  <Config
     Name="Config"
     Target="/config"
     Default="/mnt/user/appdata/bombvault"
     Mode="rw"
-    Description="BombVault's own state (SQLite DB, TLS cert, restic cache)."
+    Description="BombVault's own state (SQLite DB, its key in app.key, TLS cert, restic cache). Keep this folder, and download the recovery kit under Settings, Restore."
     Type="Path"
     Display="always"
     Required="true"
