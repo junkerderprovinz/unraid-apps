@@ -19,7 +19,7 @@ Free, no ads, no account, and nothing about you leaves your server. Set a passwo
   <WebUI>http://[IP]:[PORT:8749]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/knightloader/knightloader.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/knightloader/icon.png?v=4</Icon>
-  <ExtraParams>--restart unless-stopped --user 99:100</ExtraParams>
+  <ExtraParams>--restart unless-stopped</ExtraParams>
   <DateInstalled/>
   <DonateText>If this template helps you, consider buying me a coffee.</DonateText>
   <DonateLink>https://buymeacoffee.com/junkerderprovinz</DonateLink>
@@ -93,6 +93,26 @@ Free, no ads, no account, and nothing about you leaves your server. Set a passwo
     Display="advanced"
     Required="false"
     Mask="false"></Config>
+  <Config
+    Name="PUID"
+    Target="PUID"
+    Default="99"
+    Mode=""
+    Description="The user ID KnightLoader works as and your downloads belong to. 99 is nobody on Unraid."
+    Type="Variable"
+    Display="advanced"
+    Required="false"
+    Mask="false">99</Config>
+  <Config
+    Name="PGID"
+    Target="PGID"
+    Default="100"
+    Mode=""
+    Description="The group ID KnightLoader works as and your downloads belong to. 100 is users on Unraid."
+    Type="Variable"
+    Display="advanced"
+    Required="false"
+    Mask="false">100</Config>
   <Config
     Name="File permission mask"
     Target="UMASK"
