@@ -459,20 +459,27 @@ chmod -R u+rwX /mnt/user/ai-workspace
 
 ## 10. Screenshots
 
-<p align="center">
-  <img src="assets/screenshots/openhands-1.jpg" alt="OpenHands 'Let's Start Building' home screen" width="90%">
-  <br><em>Home, 'Let's Start Building': open a repository or start from scratch.</em>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/openhands/assets/screenshots/openhands-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/openhands/assets/screenshots/openhands-1-light.png" alt="The OpenHands home page with the repository recipe-box selected, a New Conversation button, two recent conversations and a suggested task" width="100%"></picture></p>
 
-<p align="center">
-  <img src="assets/screenshots/openhands-2.jpg" alt="OpenHands LLM settings with local Ollama endpoint" width="90%">
-  <br><em>Settings → LLM: Custom Model <code>ollama/qwen2.5-coder:14b</code> against a local Ollama at <code>http://&lt;LAN-IP&gt;:11434/v1</code>, no API key required.</em>
-</p>
+### Let's start building
 
-<p align="center">
-  <img src="assets/screenshots/openhands-3.jpg" alt="OpenHands Application language picker" width="90%">
-  <br><em>Settings → Application: built-in language picker (English, 日本語, 中文, 한국어, Norsk, Arabic…).</em>
-</p>
+Pick one of your repositories or start from scratch. Your last conversations and a few suggested tasks wait right below.
+
+<br>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/openhands/assets/screenshots/openhands-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/openhands/assets/screenshots/openhands-2-light.png" alt="The LLM settings of OpenHands with the custom model ollama/qwen2.5-coder:14b and the base URL http://ollama.local:11434" width="100%"></picture></p>
+
+### Runs with your own Ollama
+
+Enter the model and the address of your Ollama server. A local model needs no paid API key.
+
+<br>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/openhands/assets/screenshots/openhands-3.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/openhands/assets/screenshots/openhands-3-light.png" alt="The MCP settings of OpenHands with a table of eight servers, among them browser, fetch, git and sqlite" width="100%"></picture></p>
+
+### More tools for the agent
+
+Add MCP servers in the settings to give the agent a browser, a database or your calendar.
 
 <br>
 

@@ -360,15 +360,19 @@ ever regresses, e.g. `standardnotes/web:3.x.y`.
 
 ## 8. Screenshots
 
-<p align="center">
-  <img src="assets/screenshots/standardnotes-webui-1.png" alt="Standard Notes web client, Notes view (light theme)" width="90%">
-  <br><em>Notes view served by the self-hosted web client (default light theme). The Account menu shows the offline state with "Create free account" / "Sign in".</em>
-</p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/standardnotes-webui/assets/screenshots/standardnotes-webui-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/standardnotes-webui/assets/screenshots/standardnotes-webui-1-light.png" alt="Standard Notes in the dark theme with tags on the left, a list of notes in the middle and a lemon cake recipe open on the right" width="100%"></picture></p>
 
-<p align="center">
-  <img src="assets/screenshots/standardnotes-webui-2.png" alt="Standard Notes web client, Carbon dark theme with the Appearance menu" width="90%">
-  <br><em>Appearance menu with the bundled themes (Carbon dark selected): Default, Autobiography, Dark, Carbon, Futura, Midnight, Solarized Dark, Titanium.</em>
-</p>
+### Your notes in the browser
+
+The web client runs on your own server. Tags keep recipes, trips and plans apart. With an account, notes are encrypted before they leave the browser.
+
+<br>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/standardnotes-webui/assets/screenshots/standardnotes-webui-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/standardnotes-webui/assets/screenshots/standardnotes-webui-2-light.png" alt="Standard Notes in the Carbon theme with the appearance menu open over a note called Garden plan" width="100%"></picture></p>
+
+### Pick a theme you like
+
+The appearance menu has several light and dark themes. This one is Carbon.
 
 <br>
 
