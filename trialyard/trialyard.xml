@@ -2,8 +2,8 @@
 <Container version="2">
   <Name>TrialYard</Name>
   <Beta>false</Beta>
-  <Repository>ghcr.io/junkerderprovinz/trialyard:latest</Repository>
-  <Registry>https://github.com/junkerderprovinz/trialyard/pkgs/container/trialyard</Registry>
+  <Repository>junkerderprovinz/trialyard:latest</Repository>
+  <Registry>https://hub.docker.com/r/junkerderprovinz/trialyard</Registry>
   <Network>bridge</Network>
   <Shell>bash</Shell>
   <Privileged>true</Privileged>
