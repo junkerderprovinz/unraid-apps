@@ -136,6 +136,16 @@ Full documentation: https://junkerderprovinz.github.io/bombvault/</Overview>
     Required="false"
     Mask="false"></Config>
   <Config
+    Name="Reverse Proxy"
+    Target="TRUSTED_PROXY"
+    Default=""
+    Mode=""
+    Description="Leave this empty if you open BombVault directly. Behind a proxy such as Nginx Proxy Manager, enter the address of the proxy, for example 192.168.1.20 or 10.0.0.0/8, and separate several with commas. Without it, ten wrong passwords from one person lock everybody out for up to 15 minutes."
+    Type="Variable"
+    Display="advanced"
+    Required="false"
+    Mask="false"></Config>
+  <Config
     Name="Host SSH: Address"
     Target="LIBVIRT_HOST"
     Default="192.168.x.x"
