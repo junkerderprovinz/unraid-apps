@@ -38,13 +38,13 @@ Full documentation: https://junkerderprovinz.github.io/bombvault/</Overview>
   <Config
     Name="WebUI Port (HTTP)"
     Target="3000"
-    Default="3000"
+    Default="3442"
     Mode="tcp"
     Description="Plain-HTTP port. Only used when HTTP_ONLY is set to true (i.e. behind a TLS-terminating reverse proxy). Leave at the default otherwise."
     Type="Port"
     Display="always"
     Required="false"
-    Mask="false">3000</Config>
+    Mask="false">3442</Config>
   <Config
     Name="Direct Links Port (UDP)"
     Target="3443"
